@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Expedition extends Model
+{
+    protected $fillable = [
+        'title', 'slug', 'category', 'duration', 'altitude', 'difficulty',
+        'price', 'price_display', 'season', 'group_size', 'tagline',
+        'overview', 'gradient', 'featured_image', 'featured', 'is_active', 'sort_order',
+    ];
+
+    protected $casts = [
+        'price' => 'decimal:2',
+        'featured' => 'boolean',
+        'is_active' => 'boolean',
+    ];
+
+    /**
+     * Get the itinerary items for this expedition.
+     */
+    public function itineraries(): HasMany
+    {
+        return $this->hasMany(ExpeditionItinerary::class)->orderBy('sort_order');
+    }
+
+    /**
+     * Scope to only active expeditions.
+     */
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    /**
+     * Scope to only featured expeditions.
+     */
+    public function scopeFeatured($query)
+    {
+        return $query->where('featured', true);
+    }
+
+    /**
+     * Scope to filter by category.
+     */
+    public function scopeByCategory($query, string $category)
+    {
+        return $query->where('category', $category);
+    }
+
+    /**
+     * Scope to order by sort_order.
+     */
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('sort_order');
+    }
+
+    /**
+     * Get the route key name for route model binding.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+}

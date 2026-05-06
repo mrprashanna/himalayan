@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Trek;
+
+class TrekController extends Controller
+{
+    public function index()
+    {
+        $treks = Trek::active()->ordered()->get()
+            ->map(fn($t) => $this->toArray($t))
+            ->toArray();
+        $categories = ['All', 'Classic', 'Off the Beaten Path', 'Remote'];
+        return view('trekking.index', compact('treks', 'categories'));
+    }
+
+    public function show($slug)
+    {
+        $trek = Trek::where('slug', $slug)->active()->firstOrFail();
+        $trekArr = $this->toArray($trek);
+
+        $relatedTreks = Trek::active()
+            ->where('slug', '!=', $slug)
+            ->take(3)->get()
+            ->map(fn($t) => $this->toArray($t))
+            ->toArray();
+
+        $trek = $trekArr;
+        return view('trekking.show', compact('trek', 'relatedTreks'));
+    }
+
+    private function toArray(Trek $t): array
+    {
+        return [
+            'title' => $t->title,
+            'slug' => $t->slug,
+            'category' => $t->category,
+            'duration' => $t->duration,
+            'distance' => $t->altitude, // maps to altitude field which stores max_elevation/distance
+            'max_elevation' => $t->altitude,
+            'altitude' => $t->altitude,
+            'difficulty' => $t->difficulty,
+            'price' => $t->price_display ?? '$' . number_format($t->price),
+            'season' => $t->season,
+            'tagline' => $t->tagline,
+            'overview' => $t->overview,
+            'gradient' => $t->gradient,
+            'image' => $t->featured_image ? asset('storage/' . $t->featured_image) : null,
+            'start_point' => '', // Will be added when views need it
+        ];
+    }
+}

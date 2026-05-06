@@ -1,0 +1,135 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\ExpeditionResource\Pages;
+use App\Models\Expedition;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+
+class ExpeditionResource extends Resource
+{
+    protected static ?string $model = Expedition::class;
+    protected static ?string $navigationIcon = 'heroicon-o-flag';
+    protected static ?string $navigationGroup = 'Adventures';
+    protected static ?int $navigationSort = 1;
+
+    public static function form(Form $form): Form
+    {
+        return $form->schema([
+            Forms\Components\Section::make('Basic Information')
+                ->schema([
+                    Forms\Components\TextInput::make('title')->required()->maxLength(255),
+                    Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true)->maxLength(255),
+                    Forms\Components\Select::make('category')
+                        ->options([
+                            '8000m Peak' => '8000m Peak',
+                            'Seven Summits' => 'Seven Summits',
+                            '6000m+ Peak' => '6000m+ Peak',
+                        ])->required(),
+                    Forms\Components\TextInput::make('tagline')->maxLength(255),
+                    Forms\Components\FileUpload::make('featured_image')
+                        ->image()
+                        ->directory('expeditions')
+                        ->disk('public')
+                        ->imageResizeMode('cover')
+                        ->imageCropAspectRatio('16:9')
+                        ->imageResizeTargetWidth('1200')
+                        ->imageResizeTargetHeight('675')
+                        ->columnSpanFull(),
+                ])->columns(2),
+
+            Forms\Components\Section::make('Details')
+                ->schema([
+                    Forms\Components\TextInput::make('duration')->required()->maxLength(50),
+                    Forms\Components\TextInput::make('altitude')->required()->maxLength(50),
+                    Forms\Components\Select::make('difficulty')
+                        ->options([
+                            'Moderate' => 'Moderate',
+                            'Challenging' => 'Challenging',
+                            'Hard' => 'Hard',
+                            'Very Hard' => 'Very Hard',
+                            'Extreme' => 'Extreme',
+                        ])->required(),
+                    Forms\Components\TextInput::make('price')->numeric()->prefix('$')->required(),
+                    Forms\Components\TextInput::make('price_display')->maxLength(50)->placeholder('$45,000'),
+                    Forms\Components\TextInput::make('season')->maxLength(100),
+                    Forms\Components\TextInput::make('group_size')->maxLength(50),
+                    Forms\Components\TextInput::make('gradient')->maxLength(255)->placeholder('from-blue-900 to-indigo-950'),
+                ])->columns(2),
+
+            Forms\Components\Section::make('Content')
+                ->schema([
+                    Forms\Components\RichEditor::make('overview')->columnSpanFull(),
+                ]),
+
+            Forms\Components\Section::make('Visibility')
+                ->schema([
+                    Forms\Components\Toggle::make('featured')->default(false),
+                    Forms\Components\Toggle::make('is_active')->default(true),
+                    Forms\Components\TextInput::make('sort_order')->numeric()->default(0),
+                ])->columns(3),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\ImageColumn::make('featured_image')->disk('public')->circular()->label('Image'),
+                Tables\Columns\TextColumn::make('title')->searchable()->sortable(),
+                Tables\Columns\TextColumn::make('category')->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        '8000m Peak' => 'danger',
+                        'Seven Summits' => 'warning',
+                        '6000m+ Peak' => 'info',
+                        default => 'gray',
+                    }),
+                Tables\Columns\TextColumn::make('altitude')->sortable(),
+                Tables\Columns\TextColumn::make('difficulty')->badge(),
+                Tables\Columns\TextColumn::make('price_display')->label('Price'),
+                Tables\Columns\IconColumn::make('featured')->boolean(),
+                Tables\Columns\IconColumn::make('is_active')->boolean(),
+                Tables\Columns\TextColumn::make('sort_order')->sortable(),
+            ])
+            ->defaultSort('sort_order')
+            ->filters([
+                Tables\Filters\SelectFilter::make('category')
+                    ->options([
+                        '8000m Peak' => '8000m Peak',
+                        'Seven Summits' => 'Seven Summits',
+                        '6000m+ Peak' => '6000m+ Peak',
+                    ]),
+                Tables\Filters\TernaryFilter::make('is_active'),
+                Tables\Filters\TernaryFilter::make('featured'),
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            ExpeditionResource\RelationManagers\ItinerariesRelationManager::class,
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListExpeditions::route('/'),
+            'create' => Pages\CreateExpedition::route('/create'),
+            'edit' => Pages\EditExpedition::route('/{record}/edit'),
+        ];
+    }
+}
