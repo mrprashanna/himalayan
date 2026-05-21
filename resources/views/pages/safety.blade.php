@@ -3,16 +3,16 @@
 @section('meta_description', 'Our commitment to safety is absolute. Learn about our safety protocols, medical support, and risk management systems.')
 @section('content')
 
-<section class="relative h-[50vh] min-h-[400px] flex items-center bg-gradient-to-br from-hel-dark via-slate-800 to-gray-900">
+<section class="relative h-[40vh] sm:h-[50vh] min-h-[300px] sm:min-h-[400px] flex items-center bg-gradient-to-br from-hel-dark via-slate-800 to-gray-900">
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <span class="inline-block px-4 py-1.5 border border-hel-secondary/50 text-hel-secondary text-xs font-bold tracking-[0.2em] uppercase rounded-full mb-6">Safety</span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">Safety is Non-Negotiable</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">Safety is Non-Negotiable</h1>
         <p class="text-white/70 text-lg max-w-xl">94% summit success rate, zero compromises on safety. Every protocol, every decision — your safety comes first.</p>
     </div>
 </section>
 
-<section class="py-20 bg-white">
+<section class="py-12 sm:py-16 lg:py-20 bg-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="prose prose-lg max-w-none text-hel-muted reveal">
             <h2 class="font-heading text-hel-dark">Our Safety Philosophy</h2>

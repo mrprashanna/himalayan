@@ -12,7 +12,7 @@ class BlogController extends Controller
             ->map(fn($p) => $this->toArray($p))
             ->toArray();
 
-        $categories = ['All', 'Everest', 'K2', 'Kilimanjaro', 'Training', 'Gear', 'Foundation'];
+        $categories = ['All', 'Everest', 'K2', 'Kilimanjaro', 'Gear'];
         $popularPosts = array_slice($posts, 0, 3);
         return view('blog.index', compact('posts', 'categories', 'popularPosts'));
     }
@@ -49,6 +49,9 @@ class BlogController extends Controller
             ],
             'gradient' => $p->gradient,
             'image' => $p->featured_image ? asset('storage/' . $p->featured_image) : null,
+            'meta_title' => $p->meta_title ?: $p->title . ' — Himalayan Explore Line Blog',
+            'meta_description' => $p->meta_description ?: $p->excerpt,
+            'meta_keywords' => $p->meta_keywords,
         ];
     }
 }

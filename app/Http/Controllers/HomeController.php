@@ -31,7 +31,7 @@ class HomeController extends Controller
                     'duration' => $exp->duration,
                     'altitude' => $exp->altitude,
                     'difficulty' => $exp->difficulty,
-                    'price' => $exp->price_display ?? '$' . number_format($exp->price),
+                    'price' => $exp->price_display ?: ('$' . number_format($exp->price)),
                     'tagline' => $exp->tagline,
                     'gradient' => $exp->gradient,
                     'image' => $exp->featured_image ? asset('storage/' . $exp->featured_image) : null,

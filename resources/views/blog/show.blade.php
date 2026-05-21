@@ -1,7 +1,15 @@
 @extends('layouts.app')
 
-@section('title', $post['title'] . ' — Himalayan Explore Line Blog')
-@section('meta_description', $post['excerpt'])
+@section('title', $post['meta_title'])
+@section('meta_description', $post['meta_description'])
+@if($post['meta_keywords'])
+@section('meta_keywords', $post['meta_keywords'])
+@endif
+@section('og_title', $post['meta_title'])
+@section('og_description', $post['meta_description'])
+@if($post['image'])
+@section('og_image', $post['image'])
+@endif
 
 @section('content')
 

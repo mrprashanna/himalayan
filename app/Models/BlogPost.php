@@ -9,6 +9,7 @@ class BlogPost extends Model
     protected $fillable = [
         'title', 'slug', 'excerpt', 'content', 'category', 'author',
         'read_time', 'gradient', 'featured_image', 'is_published', 'published_at',
+        'meta_title', 'meta_description', 'meta_keywords',
     ];
 
     protected $casts = [

@@ -11,14 +11,8 @@
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div class="flex items-center justify-between h-20">
             {{-- Logo --}}
-            <a href="{{ route('home') }}" class="flex items-center space-x-3 group" aria-label="Himalayan Explore Line - Home">
-                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-hel-secondary to-yellow-600 flex items-center justify-center shadow-lg group-hover:shadow-hel-secondary/30 transition-shadow">
-                    <span class="text-hel-dark font-heading font-black text-xl">HEL</span>
-                </div>
-                <div class="hidden sm:block">
-                    <span class="text-white font-heading font-bold text-lg leading-tight block">Himalayan</span>
-                    <span class="text-hel-secondary text-xs font-body font-medium tracking-widest uppercase">Explore Line</span>
-                </div>
+            <a href="{{ route('home') }}" class="flex items-center group" aria-label="Himalayan Explore Line - Home">
+                <img src="{{ asset('images/logo1.png') }}" alt="Himalayan Explore Line" class="h-14 sm:h-16 lg:h-20 w-auto object-contain group-hover:brightness-110 transition-all">
             </a>
 
             {{-- Desktop Navigation --}}

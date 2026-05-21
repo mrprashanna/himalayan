@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Expedition;
+use Illuminate\Support\Str;
 
 class ExpeditionController extends Controller
 {
@@ -94,13 +95,16 @@ class ExpeditionController extends Controller
             'duration' => $e->duration,
             'altitude' => $e->altitude,
             'difficulty' => $e->difficulty,
-            'price' => $e->price_display ?? '$' . number_format($e->price),
+            'price' => $e->price_display ?: ('$' . number_format($e->price)),
             'season' => $e->season,
             'group_size' => $e->group_size,
             'tagline' => $e->tagline,
             'overview' => $e->overview,
             'gradient' => $e->gradient,
             'image' => $e->featured_image ? asset('storage/' . $e->featured_image) : null,
+            'meta_title' => $e->meta_title ?: $e->title . ' — Himalayan Explore Line',
+            'meta_description' => $e->meta_description ?: strip_tags(Str::limit($e->overview, 160)),
+            'meta_keywords' => $e->meta_keywords,
         ];
     }
 }

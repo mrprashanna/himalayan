@@ -5,16 +5,16 @@
 
 @section('content')
 
-<section class="relative h-[50vh] min-h-[400px] flex items-center bg-gradient-to-br from-hel-dark via-hel-primary to-indigo-950">
+<section class="relative h-[40vh] sm:h-[50vh] min-h-[300px] sm:min-h-[400px] flex items-center bg-gradient-to-br from-hel-dark via-hel-primary to-indigo-950">
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <span class="inline-block px-4 py-1.5 border border-hel-secondary/50 text-hel-secondary text-xs font-bold tracking-[0.2em] uppercase rounded-full mb-6">Our Team</span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">The Leaders Behind Every Summit</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">The Leaders Behind Every Summit</h1>
         <p class="text-white/70 text-lg max-w-xl">World-class expertise, unmatched dedication, and a genuine passion for the mountains.</p>
     </div>
 </section>
 
-<section class="py-20 bg-gray-50">
+<section class="py-12 sm:py-16 lg:py-20 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {{-- Directors --}}
         <div class="text-center mb-16 reveal">

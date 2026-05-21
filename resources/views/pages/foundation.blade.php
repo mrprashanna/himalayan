@@ -3,16 +3,16 @@
 @section('meta_description', 'The Himalayan Explore Line Foundation supports education, healthcare, and environmental conservation in mountain communities across Nepal.')
 @section('content')
 
-<section class="relative h-[50vh] min-h-[400px] flex items-center bg-gradient-to-br from-hel-dark via-amber-950 to-orange-950">
+<section class="relative h-[40vh] sm:h-[50vh] min-h-[300px] sm:min-h-[400px] flex items-center bg-gradient-to-br from-hel-dark via-amber-950 to-orange-950">
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <span class="inline-block px-4 py-1.5 border border-hel-secondary/50 text-hel-secondary text-xs font-bold tracking-[0.2em] uppercase rounded-full mb-6">Foundation</span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">Himalayan Explore Foundation</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">Himalayan Explore Foundation</h1>
         <p class="text-white/70 text-lg max-w-xl">Giving back to the mountain communities that make our adventures possible. Education, healthcare, and conservation.</p>
     </div>
 </section>
 
-<section class="py-20 bg-white">
+<section class="py-12 sm:py-16 lg:py-20 bg-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="prose prose-lg max-w-none text-hel-muted reveal">
             <p>The Himalayan Explore Foundation was established with a simple mission: <strong class="text-hel-dark">to ensure that the communities which make mountain adventures possible share in the benefits they create</strong>. A percentage of every expedition booking goes directly to Foundation projects.</p>

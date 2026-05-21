@@ -6,11 +6,11 @@
 @section('content')
 
 {{-- Hero --}}
-<section class="relative h-[50vh] min-h-[400px] flex items-center bg-gradient-to-br from-emerald-950 via-teal-900 to-cyan-950">
+<section class="relative h-[40vh] sm:h-[50vh] min-h-[300px] sm:min-h-[400px] flex items-center bg-gradient-to-br from-emerald-950 via-teal-900 to-cyan-950">
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <span class="inline-block px-4 py-1.5 border border-hel-secondary/50 text-hel-secondary text-xs font-bold tracking-[0.2em] uppercase rounded-full mb-6">Trekking</span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">Himalayan Treks</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-heading font-black text-white leading-tight mb-4">Himalayan Treks</h1>
         <p class="text-white/70 text-lg max-w-xl">Journey through pristine valleys, ancient villages, and breathtaking mountain scenery with our expert trekking guides.</p>
     </div>
 </section>
@@ -23,7 +23,7 @@
 </div>
 
 {{-- Filter + Grid --}}
-<section class="py-16 bg-gray-50" x-data="{ filter: 'All' }">
+<section class="py-10 sm:py-16 bg-gray-50" x-data="{ filter: 'All' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap justify-center gap-3 mb-12">
             @foreach($categories as $cat)

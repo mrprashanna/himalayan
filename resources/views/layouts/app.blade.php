@@ -7,6 +7,9 @@
 
     <title>@yield('title', 'Himalayan Explore Line — Where Mountains Meet Mastery')</title>
     <meta name="description" content="@yield('meta_description', 'Himalayan Explore Line offers premium guided expeditions to Everest, K2, and the world\'s greatest peaks. Expert leadership, proven safety record, unforgettable adventures.')">
+    @hasSection('meta_keywords')
+    <meta name="keywords" content="@yield('meta_keywords')">
+    @endif
 
     {{-- Canonical --}}
     <link rel="canonical" href="@yield('canonical', url()->current())">
@@ -97,10 +100,12 @@
     {{-- Custom Styles --}}
     <style>
         /* Base */
+        html, body {
+            overflow-x: hidden;
+        }
         body {
             font-family: 'Inter', sans-serif;
             color: #2D2D2D;
-            overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -300,7 +305,7 @@
     @include('layouts.partials.navbar')
 
     {{-- Main Content --}}
-    <main id="main-content">
+    <main id="main-content" class="@yield('main_class')">
         @yield('content')
     </main>
 

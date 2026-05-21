@@ -48,7 +48,8 @@ class TrekResource extends Resource
                     Forms\Components\TextInput::make('altitude')->required()->maxLength(50)->label('Max Elevation'),
                     Forms\Components\TextInput::make('difficulty')->required()->maxLength(50),
                     Forms\Components\TextInput::make('price')->numeric()->prefix('$')->required(),
-                    Forms\Components\TextInput::make('price_display')->maxLength(50)->placeholder('$2,200'),
+                    Forms\Components\TextInput::make('price_display')->maxLength(50)->placeholder('e.g. $2,200 or रू 2,50,000')
+                        ->helperText('Leave blank to use $ + price. Type any currency sign you want.'),
                     Forms\Components\TextInput::make('season')->maxLength(100),
                     Forms\Components\TextInput::make('group_size')->maxLength(50),
                     Forms\Components\TextInput::make('gradient')->maxLength(255),
@@ -65,6 +66,29 @@ class TrekResource extends Resource
                     Forms\Components\Toggle::make('is_active')->default(true),
                     Forms\Components\TextInput::make('sort_order')->numeric()->default(0),
                 ])->columns(3),
+
+            Forms\Components\Section::make('SEO Settings')
+                ->description('Customize how this trek appears in search engines. Leave blank to use defaults.')
+                ->icon('heroicon-o-magnifying-glass')
+                ->collapsed()
+                ->schema([
+                    Forms\Components\TextInput::make('meta_title')
+                        ->label('Meta Title')
+                        ->maxLength(70)
+                        ->placeholder('Custom title for search engines (max 70 chars)')
+                        ->helperText('Leave empty to use the trek title automatically.'),
+                    Forms\Components\Textarea::make('meta_description')
+                        ->label('Meta Description')
+                        ->rows(3)
+                        ->maxLength(160)
+                        ->placeholder('Brief description for search results (max 160 chars)')
+                        ->helperText('Leave empty to use the overview text automatically.'),
+                    Forms\Components\TextInput::make('meta_keywords')
+                        ->label('Meta Keywords')
+                        ->maxLength(255)
+                        ->placeholder('keyword1, keyword2, keyword3')
+                        ->helperText('Comma-separated keywords relevant to this trek.'),
+                ]),
         ]);
     }
 

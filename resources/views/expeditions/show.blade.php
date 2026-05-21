@@ -1,12 +1,20 @@
 @extends('layouts.app')
 
-@section('title', $expedition['title'] . ' — Himalayan Explore Line')
-@section('meta_description', $expedition['overview'])
+@section('title', $expedition['meta_title'])
+@section('meta_description', $expedition['meta_description'])
+@if($expedition['meta_keywords'])
+@section('meta_keywords', $expedition['meta_keywords'])
+@endif
+@section('og_title', $expedition['meta_title'])
+@section('og_description', $expedition['meta_description'])
+@if($expedition['image'])
+@section('og_image', $expedition['image'])
+@endif
 
 @section('content')
 
 {{-- Hero --}}
-<section class="relative h-[50vh] min-h-[350px] flex items-end overflow-hidden">
+<section class="relative h-[40vh] sm:h-[50vh] min-h-[300px] sm:min-h-[350px] flex items-end overflow-hidden">
     @if($expedition['image'])
         <img src="{{ $expedition['image'] }}" alt="{{ $expedition['title'] }}" class="absolute inset-0 w-full h-full object-cover">
     @else
@@ -15,7 +23,7 @@
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full pb-12">
         <span class="inline-block px-4 py-1.5 bg-hel-secondary/90 text-hel-dark text-xs font-bold tracking-wider uppercase rounded-full mb-4">{{ $expedition['category'] }}</span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-tight mb-3">{{ $expedition['title'] }}</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-heading font-black text-white leading-tight mb-3">{{ $expedition['title'] }}</h1>
         <p class="text-white/80 text-lg max-w-2xl">{{ $expedition['tagline'] }}</p>
     </div>
 </section>
@@ -34,19 +42,19 @@
 </div>
 
 {{-- Content + Sidebar --}}
-<section class="py-12 bg-gray-50">
+<section class="py-8 sm:py-12 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-10">
             {{-- Main Content --}}
             <div class="lg:col-span-2 space-y-12">
                 {{-- Overview --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-4 gold-underline">Overview</h2>
                     <div class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-hel-dark prose-p:text-hel-muted prose-p:leading-relaxed mt-8">{!! $expedition['overview'] !!}</div>
                 </div>
 
                 {{-- Itinerary Accordion --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal" x-data="{ openDay: 0 }">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal" x-data="{ openDay: 0 }">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">Itinerary</h2>
                     <div class="space-y-3 mt-8">
                         @foreach($itinerary as $index => $day)
@@ -59,7 +67,7 @@
                                     <svg class="w-5 h-5 text-hel-muted transition-transform flex-shrink-0" :class="openDay === {{ $index }} ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
                                 <div x-show="openDay === {{ $index }}" x-collapse>
-                                    <div class="px-5 pb-5 pl-[5.25rem] text-hel-muted text-sm leading-relaxed">{{ $day['description'] }}</div>
+                                    <div class="px-5 pb-5 sm:pl-[5.25rem] text-hel-muted text-sm leading-relaxed">{{ $day['description'] }}</div>
                                 </div>
                             </div>
                         @endforeach
@@ -67,7 +75,7 @@
                 </div>
 
                 {{-- Included / Not Included --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">What's Included</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
                         <div>
@@ -90,7 +98,7 @@
                 </div>
 
                 {{-- Requirements --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">Requirements</h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
                         <div class="p-5 bg-hel-accent rounded-xl">
@@ -109,7 +117,7 @@
                 </div>
 
                 {{-- Gallery Grid --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal" x-data="{ lightbox: false, lightboxImage: '' }">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal" x-data="{ lightbox: false, lightboxImage: '' }">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">Gallery</h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-8">
                         @for($i = 1; $i <= 6; $i++)
@@ -138,7 +146,7 @@
                 </div>
 
                 {{-- FAQ --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal" x-data="{ openFaq: -1 }">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal" x-data="{ openFaq: -1 }">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">Frequently Asked Questions</h2>
                     <div class="space-y-3 mt-8">
                         @php

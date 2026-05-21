@@ -9,12 +9,12 @@
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <span class="inline-block px-4 py-1.5 border border-hel-secondary/50 text-hel-secondary text-xs font-bold tracking-[0.2em] uppercase rounded-full mb-6">Blog</span>
-        <h1 class="text-4xl sm:text-5xl font-heading font-black text-white leading-tight mb-4">Knowledge Base & Expedition Insights</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-tight mb-4">Knowledge Base & Expedition Insights</h1>
         <p class="text-white/70 text-lg max-w-xl">Expert advice, mountain stories, and the latest news from our expeditions worldwide.</p>
     </div>
 </section>
 
-<section class="py-16 bg-gray-50" x-data="{ filter: 'All' }">
+<section class="py-10 sm:py-16 bg-gray-50" x-data="{ filter: 'All' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {{-- Category Filter Tabs --}}
         <div class="flex flex-wrap justify-center gap-2 mb-12">
@@ -69,22 +69,9 @@
                     </div>
                 </div>
 
-                {{-- Categories --}}
-                <div class="bg-white rounded-2xl p-6 border border-gray-100">
-                    <h3 class="font-heading font-bold text-hel-dark text-lg mb-6">Categories</h3>
-                    <div class="space-y-2">
-                        @foreach(['Everest', 'K2', 'Training', 'Gear', 'Foundation', 'Kilimanjaro'] as $cat)
-                            <button @click="filter = '{{ $cat }}'" class="block w-full text-left px-4 py-2.5 text-sm text-hel-muted hover:text-hel-secondary hover:bg-hel-accent rounded-lg transition-colors">{{ $cat }}</button>
-                        @endforeach
-                    </div>
-                </div>
 
-                {{-- Newsletter CTA --}}
-                <div class="bg-hel-dark rounded-2xl p-6">
-                    <h3 class="font-heading font-bold text-white text-lg mb-3">Stay Updated</h3>
-                    <p class="text-white/60 text-sm mb-6">Get expedition insights and mountain stories in your inbox.</p>
-                    <x-newsletter-form variant="dark" />
-                </div>
+
+
             </div>
         </div>
     </div>

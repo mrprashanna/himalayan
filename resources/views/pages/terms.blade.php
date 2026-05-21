@@ -6,12 +6,12 @@
 <section class="relative h-[35vh] min-h-[280px] flex items-center bg-gradient-to-br from-hel-dark to-hel-primary">
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
-        <h1 class="text-4xl sm:text-5xl font-heading font-black text-white leading-tight mb-4">Terms & Conditions</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-tight mb-4">Terms & Conditions</h1>
         <p class="text-white/70">Last updated: {{ date('F j, Y') }}</p>
     </div>
 </section>
 
-<section class="py-16 bg-white">
+<section class="py-10 sm:py-16 bg-white">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg max-w-none text-hel-muted prose-headings:font-heading prose-headings:text-hel-dark">
         <h2>1. Booking Agreement</h2>
         <p>By booking an expedition or service with Himalayan Explore Line, you enter into a binding agreement subject to these terms and conditions. All bookings are subject to availability and acceptance by our team.</p>

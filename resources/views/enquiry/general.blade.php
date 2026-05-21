@@ -9,17 +9,17 @@
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <span class="inline-block px-4 py-1.5 border border-hel-secondary/50 text-hel-secondary text-xs font-bold tracking-[0.2em] uppercase rounded-full mb-6">Contact</span>
-        <h1 class="text-4xl sm:text-5xl font-heading font-black text-white leading-tight mb-4">Get in Touch</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-tight mb-4">Get in Touch</h1>
         <p class="text-white/70 text-lg max-w-xl">Have a question about our expeditions? We'd love to hear from you.</p>
     </div>
 </section>
 
-<section class="py-16 bg-gray-50">
+<section class="py-10 sm:py-16 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
             {{-- Form --}}
             <div class="lg:col-span-3" x-data="{ submitted: false, submitting: false, error: '' }">
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 shadow-sm">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-2">Send Us a Message</h2>
                     <p class="text-hel-muted text-sm mb-8">Fill in the form below and our team will get back to you within 24 hours.</p>
 
@@ -107,7 +107,7 @@
                 </div>
 
                 {{-- Expedition Enquiry CTA --}}
-                <div class="mt-6 bg-hel-dark rounded-2xl p-6 flex items-center justify-between">
+                <div class="mt-6 bg-hel-dark rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <h3 class="text-white font-heading font-bold">Have a specific expedition in mind?</h3>
                         <p class="text-white/60 text-sm mt-1">Use our detailed expedition enquiry form for tailored advice.</p>

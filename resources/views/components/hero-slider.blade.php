@@ -38,23 +38,23 @@
                 </span>
 
                 {{-- Headline --}}
-                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-heading font-black text-white leading-tight mb-6 hero-animate hero-animate-2">
+                <h1 class="text-3xl sm:text-5xl lg:text-7xl font-heading font-black text-white leading-tight mb-4 sm:mb-6 hero-animate hero-animate-2">
                     {{ \App\Models\Setting::getValue('hero_headline_1', 'Where Mountains') }}<br>
                     <span class="text-hel-secondary">{{ \App\Models\Setting::getValue('hero_headline_2', 'Meet Mastery') }}</span>
                 </h1>
 
                 {{-- Subtitle --}}
-                <p class="text-white/80 text-lg sm:text-xl font-light leading-relaxed mb-10 max-w-2xl hero-animate hero-animate-3">
+                <p class="text-white/80 text-base sm:text-lg lg:text-xl font-light leading-relaxed mb-6 sm:mb-10 max-w-2xl hero-animate hero-animate-3">
                     {{ \App\Models\Setting::getValue('hero_subtitle', 'Premium guided expeditions to the world\'s greatest peaks. 30+ years of experience, expert Sherpa guides, unmatched safety.') }}
                 </p>
 
                 {{-- CTAs --}}
                 <div class="flex flex-wrap gap-4 hero-animate hero-animate-4">
-                    <a href="{{ route('expeditions.index') }}" class="inline-flex items-center px-8 py-4 bg-hel-secondary text-hel-dark font-bold text-sm rounded-full hover:bg-yellow-500 hover:shadow-lg hover:shadow-hel-secondary/30 transition-all group">
+                    <a href="{{ route('expeditions.index') }}" class="inline-flex items-center px-6 py-3 sm:px-8 sm:py-4 bg-hel-secondary text-hel-dark font-bold text-sm rounded-full hover:bg-yellow-500 hover:shadow-lg hover:shadow-hel-secondary/30 transition-all group">
                         {{ \App\Models\Setting::getValue('hero_cta_primary', 'Explore Expeditions') }}
                         <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
-                    <a href="{{ route('enquiry.general') }}" class="inline-flex items-center px-8 py-4 border-2 border-white/30 text-white font-bold text-sm rounded-full hover:bg-white/10 hover:border-white/50 transition-all">
+                    <a href="{{ route('enquiry.general') }}" class="inline-flex items-center px-6 py-3 sm:px-8 sm:py-4 border-2 border-white/30 text-white font-bold text-sm rounded-full hover:bg-white/10 hover:border-white/50 transition-all">
                         {{ \App\Models\Setting::getValue('hero_cta_secondary', 'Book Free Consultation') }}
                     </a>
                 </div>
@@ -63,7 +63,7 @@
     </div>
 
     {{-- Scroll Indicator --}}
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 hero-animate hero-animate-5">
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 z-20 hero-animate hero-animate-5 hidden sm:flex">
         <span class="text-white/50 text-xs uppercase tracking-[0.2em]">Scroll to explore</span>
         <div class="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center pt-2">
             <span class="w-1 h-2.5 bg-hel-secondary rounded-full animate-bounce"></span>

@@ -55,7 +55,8 @@ class ExpeditionResource extends Resource
                             'Extreme' => 'Extreme',
                         ])->required(),
                     Forms\Components\TextInput::make('price')->numeric()->prefix('$')->required(),
-                    Forms\Components\TextInput::make('price_display')->maxLength(50)->placeholder('$45,000'),
+                    Forms\Components\TextInput::make('price_display')->maxLength(50)->placeholder('e.g. $45,000 or रू 50,00,000')
+                        ->helperText('Leave blank to use $ + price. Type any currency sign you want.'),
                     Forms\Components\TextInput::make('season')->maxLength(100),
                     Forms\Components\TextInput::make('group_size')->maxLength(50),
                     Forms\Components\TextInput::make('gradient')->maxLength(255)->placeholder('from-blue-900 to-indigo-950'),
@@ -72,6 +73,29 @@ class ExpeditionResource extends Resource
                     Forms\Components\Toggle::make('is_active')->default(true),
                     Forms\Components\TextInput::make('sort_order')->numeric()->default(0),
                 ])->columns(3),
+
+            Forms\Components\Section::make('SEO Settings')
+                ->description('Customize how this expedition appears in search engines. Leave blank to use defaults.')
+                ->icon('heroicon-o-magnifying-glass')
+                ->collapsed()
+                ->schema([
+                    Forms\Components\TextInput::make('meta_title')
+                        ->label('Meta Title')
+                        ->maxLength(70)
+                        ->placeholder('Custom title for search engines (max 70 chars)')
+                        ->helperText('Leave empty to use the expedition title automatically.'),
+                    Forms\Components\Textarea::make('meta_description')
+                        ->label('Meta Description')
+                        ->rows(3)
+                        ->maxLength(160)
+                        ->placeholder('Brief description for search results (max 160 chars)')
+                        ->helperText('Leave empty to use the overview text automatically.'),
+                    Forms\Components\TextInput::make('meta_keywords')
+                        ->label('Meta Keywords')
+                        ->maxLength(255)
+                        ->placeholder('keyword1, keyword2, keyword3')
+                        ->helperText('Comma-separated keywords relevant to this expedition.'),
+                ]),
         ]);
     }
 

@@ -8,8 +8,9 @@ class Trek extends Model
 {
     protected $fillable = [
         'title', 'slug', 'category', 'duration', 'altitude', 'difficulty',
-        'price', 'price_display', 'season', 'group_size', 'tagline',
+        'price', 'currency', 'price_display', 'season', 'group_size', 'tagline',
         'overview', 'gradient', 'featured_image', 'featured', 'is_active', 'sort_order',
+        'meta_title', 'meta_description', 'meta_keywords',
     ];
 
     protected $casts = [

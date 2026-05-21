@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Trek;
+use Illuminate\Support\Str;
 
 class TrekController extends Controller
 {
@@ -41,13 +42,16 @@ class TrekController extends Controller
             'max_elevation' => $t->altitude,
             'altitude' => $t->altitude,
             'difficulty' => $t->difficulty,
-            'price' => $t->price_display ?? '$' . number_format($t->price),
+            'price' => $t->price_display ?: ('$' . number_format($t->price)),
             'season' => $t->season,
             'tagline' => $t->tagline,
             'overview' => $t->overview,
             'gradient' => $t->gradient,
             'image' => $t->featured_image ? asset('storage/' . $t->featured_image) : null,
             'start_point' => '', // Will be added when views need it
+            'meta_title' => $t->meta_title ?: $t->title . ' — Himalayan Explore Line',
+            'meta_description' => $t->meta_description ?: strip_tags(Str::limit($t->overview, 160)),
+            'meta_keywords' => $t->meta_keywords,
         ];
     }
 }

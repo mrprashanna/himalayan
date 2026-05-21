@@ -2,7 +2,7 @@
 
 <article class="group relative rounded-2xl overflow-hidden card-lift gold-glow border border-transparent h-full">
     {{-- Image / Gradient Background --}}
-    <div class="relative h-80 img-zoom">
+    <div class="relative h-64 sm:h-72 lg:h-80 img-zoom">
         @if($image)
             <img src="{{ $image }}" alt="{{ $title }}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         @else
@@ -10,13 +10,9 @@
         @endif
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
 
-        {{-- Category Badge --}}
-        <div class="absolute top-4 left-4 z-10">
+        {{-- Badges Row --}}
+        <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
             <span class="px-3 py-1 bg-hel-secondary/90 text-hel-dark text-xs font-bold rounded-full uppercase tracking-wider">{{ $category }}</span>
-        </div>
-
-        {{-- Difficulty Badge --}}
-        <div class="absolute top-4 right-4 z-10">
             <span class="px-3 py-1 bg-white/10 backdrop-blur-sm text-white text-xs font-medium rounded-full border border-white/20">{{ $difficulty }}</span>
         </div>
 
@@ -29,24 +25,24 @@
     </div>
 
     {{-- Content --}}
-    <div class="absolute bottom-0 left-0 right-0 p-6">
-        <h3 class="text-white font-heading font-bold text-xl mb-1 group-hover:text-hel-secondary transition-colors">{{ $title }}</h3>
+    <div class="absolute bottom-0 left-0 right-0 p-5">
+        <h3 class="text-white font-heading font-bold text-lg mb-1 group-hover:text-hel-secondary transition-colors leading-tight">{{ $title }}</h3>
         @if($tagline)
-            <p class="text-white/60 text-sm mb-4">{{ $tagline }}</p>
+            <p class="text-white/60 text-xs mb-3 line-clamp-2">{{ $tagline }}</p>
         @endif
 
         {{-- Stats Row --}}
-        <div class="flex items-center gap-4 text-white/70 text-xs mb-4">
+        <div class="flex items-center justify-between text-white/70 text-xs mb-3 border-t border-white/10 pt-3">
             <span class="flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 {{ $duration }}
             </span>
             <span class="flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"/></svg>
+                <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"/></svg>
                 {{ $altitude }}
             </span>
             @if(isset($price))
-            <span class="flex items-center gap-1 text-hel-secondary font-semibold">
+            <span class="text-hel-secondary font-semibold">
                 From {{ $price }}
             </span>
             @endif

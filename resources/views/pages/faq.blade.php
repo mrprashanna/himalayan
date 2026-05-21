@@ -6,12 +6,12 @@
 <section class="relative h-[40vh] min-h-[300px] flex items-center bg-gradient-to-br from-hel-dark via-hel-primary to-blue-900">
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
-        <h1 class="text-4xl sm:text-5xl font-heading font-black text-white leading-tight mb-4">Frequently Asked Questions</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-tight mb-4">Frequently Asked Questions</h1>
         <p class="text-white/70 text-lg max-w-xl">Everything you need to know about our expeditions, bookings, and services.</p>
     </div>
 </section>
 
-<section class="py-16 bg-gray-50" x-data="{ openFaq: 0 }">
+<section class="py-10 sm:py-16 bg-gray-50" x-data="{ openFaq: 0 }">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         @php
             $faqCategories = [

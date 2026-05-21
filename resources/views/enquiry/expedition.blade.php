@@ -9,12 +9,12 @@
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <span class="inline-block px-4 py-1.5 border border-hel-secondary/50 text-hel-secondary text-xs font-bold tracking-[0.2em] uppercase rounded-full mb-6">Expedition Enquiry</span>
-        <h1 class="text-4xl sm:text-5xl font-heading font-black text-white leading-tight mb-4">Plan Your Expedition</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-tight mb-4">Plan Your Expedition</h1>
         <p class="text-white/70 text-lg max-w-xl">Tell us about your goals and we'll create a personalised expedition plan just for you.</p>
     </div>
 </section>
 
-<section class="py-16 bg-gray-50">
+<section class="py-10 sm:py-16 bg-gray-50">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-white rounded-2xl p-8 sm:p-10 border border-gray-100 shadow-sm" x-data="{
             step: 1,

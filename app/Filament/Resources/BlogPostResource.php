@@ -58,6 +58,29 @@ class BlogPostResource extends Resource
                     Forms\Components\Toggle::make('is_published')->default(false),
                     Forms\Components\DateTimePicker::make('published_at'),
                 ])->columns(2),
+
+            Forms\Components\Section::make('SEO Settings')
+                ->description('Customize how this blog post appears in search engines. Leave blank to use defaults.')
+                ->icon('heroicon-o-magnifying-glass')
+                ->collapsed()
+                ->schema([
+                    Forms\Components\TextInput::make('meta_title')
+                        ->label('Meta Title')
+                        ->maxLength(70)
+                        ->placeholder('Custom title for search engines (max 70 chars)')
+                        ->helperText('Leave empty to use the post title automatically.'),
+                    Forms\Components\Textarea::make('meta_description')
+                        ->label('Meta Description')
+                        ->rows(3)
+                        ->maxLength(160)
+                        ->placeholder('Brief description for search results (max 160 chars)')
+                        ->helperText('Leave empty to use the excerpt automatically.'),
+                    Forms\Components\TextInput::make('meta_keywords')
+                        ->label('Meta Keywords')
+                        ->maxLength(255)
+                        ->placeholder('keyword1, keyword2, keyword3')
+                        ->helperText('Comma-separated keywords relevant to this post.'),
+                ]),
         ]);
     }
 

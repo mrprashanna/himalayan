@@ -1,12 +1,20 @@
 @extends('layouts.app')
 
-@section('title', $trek['title'] . ' — Himalayan Explore Line')
-@section('meta_description', $trek['overview'])
+@section('title', $trek['meta_title'])
+@section('meta_description', $trek['meta_description'])
+@if($trek['meta_keywords'])
+@section('meta_keywords', $trek['meta_keywords'])
+@endif
+@section('og_title', $trek['meta_title'])
+@section('og_description', $trek['meta_description'])
+@if($trek['image'])
+@section('og_image', $trek['image'])
+@endif
 
 @section('content')
 
 {{-- Hero --}}
-<section class="relative h-[50vh] min-h-[350px] flex items-end overflow-hidden">
+<section class="relative h-[40vh] sm:h-[50vh] min-h-[300px] sm:min-h-[350px] flex items-end overflow-hidden">
     @if($trek['image'])
         <img src="{{ $trek['image'] }}" alt="{{ $trek['title'] }}" class="absolute inset-0 w-full h-full object-cover">
     @else
@@ -15,7 +23,7 @@
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full pb-12">
         <span class="inline-block px-4 py-1.5 bg-hel-secondary/90 text-hel-dark text-xs font-bold tracking-wider uppercase rounded-full mb-4">{{ $trek['category'] }}</span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-black text-white leading-tight mb-3">{{ $trek['title'] }}</h1>
+        <h1 class="text-3xl sm:text-4xl lg:text-6xl font-heading font-black text-white leading-tight mb-3">{{ $trek['title'] }}</h1>
         <p class="text-white/80 text-lg max-w-2xl">{{ $trek['tagline'] }}</p>
     </div>
 </section>
@@ -28,18 +36,18 @@
 </div>
 
 {{-- Content + Sidebar --}}
-<section class="py-12 bg-gray-50">
+<section class="py-8 sm:py-12 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-10">
             {{-- Main Content --}}
             <div class="lg:col-span-2 space-y-10">
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-4 gold-underline">Overview</h2>
                     <div class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-hel-dark prose-p:text-hel-muted prose-p:leading-relaxed mt-8">{!! $trek['overview'] !!}</div>
                 </div>
 
                 {{-- Route Map Placeholder --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">Route Map</h2>
                     <div class="mt-8 h-80 bg-gradient-to-br from-hel-accent to-blue-50 rounded-xl flex items-center justify-center border border-gray-200">
                         <div class="text-center">
@@ -50,7 +58,7 @@
                 </div>
 
                 {{-- Included --}}
-                <div class="bg-white rounded-2xl p-8 border border-gray-100 reveal">
+                <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">What's Included</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                         <ul class="space-y-3">

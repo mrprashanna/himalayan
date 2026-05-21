@@ -1,11 +1,11 @@
 {{-- Footer --}}
 <footer class="bg-hel-dark text-white" aria-label="Site footer">
     {{-- Newsletter Strip --}}
-    <div class="border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="bg-gradient-to-b from-hel-primary/20 to-transparent border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="text-center md:text-left">
-                    <h3 class="font-heading font-bold text-xl text-white">Stay Updated with Expedition News</h3>
+                    <h3 class="font-heading font-bold text-lg text-white">Stay Updated with Expedition News</h3>
                     <p class="text-white/60 text-sm mt-1">Get exclusive updates, early bird offers, and mountain insights delivered to your inbox.</p>
                 </div>
                 <form action="{{ route('newsletter.subscribe') }}" method="POST" class="flex w-full md:w-auto gap-3">
@@ -18,21 +18,15 @@
     </div>
 
     {{-- Main Footer --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {{-- Col 1: Brand --}}
             <div>
-                <a href="{{ route('home') }}" class="flex items-center space-x-3 mb-6">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-hel-secondary to-yellow-600 flex items-center justify-center">
-                        <span class="text-hel-dark font-heading font-black text-xl">HEL</span>
-                    </div>
-                    <div>
-                        <span class="text-white font-heading font-bold text-lg block leading-tight">Himalayan</span>
-                        <span class="text-hel-secondary text-xs font-body font-medium tracking-widest uppercase">Explore Line</span>
-                    </div>
+                <a href="{{ route('home') }}" class="flex items-center mb-4">
+                    <img src="{{ asset('images/logo1.png') }}" alt="Himalayan Explore Line" class="h-14 sm:h-16 lg:h-20 w-auto object-contain">
                 </a>
-                <p class="text-white/60 text-sm leading-relaxed mb-6">{{ \App\Models\Setting::getValue('footer_tagline', '"Where Mountains Meet Mastery" — Premium guided expeditions to the world\'s greatest peaks. Expert leadership. Proven safety. Unforgettable adventures.') }}</p>
-                <div class="flex space-x-4">
+                <p class="text-white/60 text-sm leading-relaxed mb-4">{{ \App\Models\Setting::getValue('footer_tagline', '"Where Mountains Meet Mastery" — Premium guided expeditions to the world\'s greatest peaks. Expert leadership. Proven safety. Unforgettable adventures.') }}</p>
+                <div class="flex space-x-3">
                     <a href="{{ \App\Models\Setting::getValue('social_instagram', '#') }}" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/60 hover:bg-hel-secondary hover:text-hel-dark transition-all" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     <a href="{{ \App\Models\Setting::getValue('social_facebook', '#') }}" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/60 hover:bg-hel-secondary hover:text-hel-dark transition-all" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                     <a href="{{ \App\Models\Setting::getValue('social_youtube', '#') }}" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/60 hover:bg-hel-secondary hover:text-hel-dark transition-all" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
@@ -42,11 +36,11 @@
 
             {{-- Col 2: Expeditions --}}
             <div>
-                <h4 class="font-heading font-bold text-lg text-white mb-6 relative">
+                <h4 class="font-heading font-bold text-base text-white mb-4 relative">
                     Expeditions
-                    <span class="block w-8 h-0.5 bg-hel-secondary mt-2"></span>
+                    <span class="block w-8 h-0.5 bg-hel-secondary mt-1"></span>
                 </h4>
-                <nav class="space-y-3" aria-label="Expedition links">
+                <nav class="space-y-2" aria-label="Expedition links">
                     <a href="{{ route('expeditions.everest') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Mt. Everest</a>
                     <a href="{{ route('expeditions.k2') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">K2</a>
                     <a href="{{ route('expeditions.8000m') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">8000m Peaks</a>
@@ -58,11 +52,11 @@
 
             {{-- Col 3: Company --}}
             <div>
-                <h4 class="font-heading font-bold text-lg text-white mb-6 relative">
+                <h4 class="font-heading font-bold text-base text-white mb-4 relative">
                     Company
-                    <span class="block w-8 h-0.5 bg-hel-secondary mt-2"></span>
+                    <span class="block w-8 h-0.5 bg-hel-secondary mt-1"></span>
                 </h4>
-                <nav class="space-y-3" aria-label="Company links">
+                <nav class="space-y-2" aria-label="Company links">
                     <a href="{{ route('about') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">About Us</a>
                     <a href="{{ route('team') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Our Team</a>
                     <a href="{{ route('foundation') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Foundation</a>
@@ -74,11 +68,11 @@
 
             {{-- Col 4: Contact --}}
             <div>
-                <h4 class="font-heading font-bold text-lg text-white mb-6 relative">
+                <h4 class="font-heading font-bold text-base text-white mb-4 relative">
                     Contact
-                    <span class="block w-8 h-0.5 bg-hel-secondary mt-2"></span>
+                    <span class="block w-8 h-0.5 bg-hel-secondary mt-1"></span>
                 </h4>
-                <div class="space-y-4 text-sm">
+                <div class="space-y-3 text-sm">
                     <div class="flex items-start gap-3">
                         <i class="fas fa-map-marker-alt text-hel-secondary mt-1"></i>
                         <span class="text-white/60">{!! nl2br(e(\App\Models\Setting::getValue('contact_address', 'Thamel, Kathmandu, Nepal 44600'))) !!}</span>
@@ -103,7 +97,7 @@
 
     {{-- Bottom Bar --}}
     <div class="border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/40">
                 <p>© {{ date('Y') }} Himalayan Explore Line. All rights reserved.</p>
                 <div class="flex items-center space-x-6">
