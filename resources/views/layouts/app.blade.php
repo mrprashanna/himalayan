@@ -14,6 +14,9 @@
     {{-- Canonical --}}
     <link rel="canonical" href="@yield('canonical', url()->current())">
 
+    {{-- Favicon --}}
+    <link rel="icon" type="image/png" href="{{ asset('images/logo1.png') }}">
+
     {{-- Open Graph --}}
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('og_title', 'Himalayan Explore Line — Where Mountains Meet Mastery')">
