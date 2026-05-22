@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             TestimonialSeeder::class,
             HeroSlideSeeder::class,
             SettingSeeder::class,
+            ActivitySeeder::class,
         ]);
     }
 }

@@ -3,10 +3,12 @@
     expeditionsOpen: false, 
     aboutOpen: false,
     trekOpen: false,
+    activityOpen: false,
     mobileOpen: false,
     mobileExpeditions: false,
     mobileAbout: false,
-    mobileTrek: false
+    mobileTrek: false,
+    mobileActivity: false
 }">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div class="flex items-center justify-between h-20">
@@ -85,17 +87,175 @@
                 </div>
 
                 {{-- Trekking --}}
-                <div class="relative" @mouseenter="trekOpen = true" @mouseleave="trekOpen = false">
+                <div class="relative" 
+                     @mouseenter="trekOpen = true" 
+                     @mouseleave="trekOpen = false"
+                     @focusin="trekOpen = true"
+                     @focusout="if (!$el.contains($event.relatedTarget)) { trekOpen = false; }">
                     <a href="{{ route('trekking.index') }}" class="text-white/90 hover:text-hel-secondary px-4 py-2 text-sm font-medium tracking-wide transition-colors flex items-center gap-1">
                         Trekking
                         <svg class="w-3 h-3 transition-transform" :class="trekOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </a>
-                    <div x-show="trekOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2" class="absolute left-0 mt-0 w-56 glass-dark rounded-xl shadow-2xl py-3 border border-white/10" style="display: none;">
-                        <a href="{{ route('trekking.show', 'everest-base-camp') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Everest Base Camp</a>
-                        <a href="{{ route('trekking.show', 'annapurna-circuit') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Annapurna Circuit</a>
-                        <a href="{{ route('trekking.show', 'langtang-valley') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Langtang Valley</a>
-                        <a href="{{ route('trekking.show', 'manaslu-circuit') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Manaslu Circuit</a>
-                        <a href="{{ route('trekking.index') }}" class="block px-5 py-2.5 text-sm text-hel-secondary font-semibold hover:text-white hover:bg-white/5 transition-colors">All Treks →</a>
+                    <div x-show="trekOpen" 
+                         x-transition:enter="transition ease-out duration-200" 
+                         x-transition:enter-start="opacity-0 translate-y-2" 
+                         x-transition:enter-end="opacity-100 translate-y-0" 
+                         x-transition:leave="transition ease-in duration-150" 
+                         x-transition:leave-start="opacity-100 translate-y-0" 
+                         x-transition:leave-end="opacity-0 translate-y-2" 
+                         class="absolute left-0 mt-0 w-64 glass-dark rounded-xl shadow-2xl py-3 border border-white/10" 
+                         style="display: none;">
+                        @foreach($trekCategories as $category)
+                            <div class="relative group/cat" 
+                                 x-data="{ catOpen: false }"
+                                 @mouseenter="catOpen = true" 
+                                 @mouseleave="catOpen = false"
+                                 @focusin="catOpen = true"
+                                 @focusout="if (!$el.contains($event.relatedTarget)) { catOpen = false; }">
+                                <a href="{{ route('trekking.index', ['category' => $category->name]) }}" 
+                                   class="flex items-center justify-between px-5 py-3 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors font-medium">
+                                    <span>{{ $category->name }}</span>
+                                    @if($category->treks->count() > 0)
+                                        <svg class="w-3.5 h-3.5 text-white/40 group-hover/cat:text-hel-secondary transition-transform group-hover/cat:translate-x-1 duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                    @endif
+                                </a>
+                                @if($category->treks->count() > 0)
+                                    <div x-show="catOpen"
+                                         x-transition:enter="transition ease-out duration-200"
+                                         x-transition:enter-start="opacity-0 translate-x-2"
+                                         x-transition:enter-end="opacity-100 translate-x-0"
+                                         x-transition:leave="transition ease-in duration-150"
+                                         x-transition:leave-start="opacity-100 translate-x-0"
+                                         x-transition:leave-end="opacity-0 translate-x-2"
+                                         class="absolute left-full top-0 pl-1 w-72 h-auto z-50"
+                                         style="display: none;">
+                                         <div class="glass-dark rounded-xl shadow-2xl py-3 border border-white/10">
+                                             <div class="px-5 py-1.5 border-b border-white/5 mb-1">
+                                                 <span class="text-[10px] uppercase tracking-wider text-hel-secondary font-bold font-heading">{{ $category->name }} Treks</span>
+                                             </div>
+                                             <div class="max-h-[350px] overflow-y-auto">
+                                                 @foreach($category->treks as $trek)
+                                                     <a href="{{ route('trekking.show', $trek->slug) }}" 
+                                                        class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">
+                                                         <div class="font-medium truncate">{{ $trek->title }}</div>
+                                                         @if($trek->duration || $trek->altitude)
+                                                             <div class="text-[10px] text-white/40 mt-0.5 flex items-center gap-1.5">
+                                                                 @if($trek->duration)
+                                                                     <span><i class="far fa-clock text-hel-secondary/60"></i> {{ $trek->duration }}</span>
+                                                                 @endif
+                                                                 @if($trek->altitude)
+                                                                     <span class="text-white/20">|</span>
+                                                                     <span><i class="fas fa-mountain text-hel-secondary/60"></i> {{ $trek->altitude }}</span>
+                                                                 @endif
+                                                             </div>
+                                                         @endif
+                                                     </a>
+                                                 @endforeach
+                                             </div>
+                                             <div class="border-t border-white/5 mt-2 pt-2 px-5">
+                                                 <a href="{{ route('trekking.index', ['category' => $category->name]) }}" class="text-xs text-hel-secondary hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                                                     View All {{ $category->name }} →
+                                                 </a>
+                                             </div>
+                                         </div>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                        <div class="border-t border-white/5 mt-2 pt-2 px-5">
+                            <a href="{{ route('trekking.index') }}" class="text-sm text-hel-secondary hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                                All Trekking Areas →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+                {{-- Activities --}}
+                <div class="relative" 
+                     @mouseenter="activityOpen = true" 
+                     @mouseleave="activityOpen = false"
+                     @focusin="activityOpen = true"
+                     @focusout="if (!$el.contains($event.relatedTarget)) { activityOpen = false; }">
+                    <a href="{{ route('activities.index') }}" class="text-white/90 hover:text-hel-secondary px-4 py-2 text-sm font-medium tracking-wide transition-colors flex items-center gap-1">
+                        Activities
+                        <svg class="w-3 h-3 transition-transform" :class="activityOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div x-show="activityOpen" 
+                         x-transition:enter="transition ease-out duration-200" 
+                         x-transition:enter-start="opacity-0 translate-y-2" 
+                         x-transition:enter-end="opacity-100 translate-y-0" 
+                         x-transition:leave="transition ease-in duration-150" 
+                         x-transition:leave-start="opacity-100 translate-y-0" 
+                         x-transition:leave-end="opacity-0 translate-y-2" 
+                         class="absolute left-0 mt-0 w-64 glass-dark rounded-xl shadow-2xl py-3 border border-white/10" 
+                         style="display: none;">
+                        @foreach($activityCategories as $category)
+                            <div class="relative group/cat" 
+                                 x-data="{ catOpen: false }"
+                                 @mouseenter="catOpen = true" 
+                                 @mouseleave="catOpen = false"
+                                 @focusin="catOpen = true"
+                                 @focusout="if (!$el.contains($event.relatedTarget)) { catOpen = false; }">
+                                <a href="{{ route('activities.index', ['category' => $category->name]) }}" 
+                                   class="flex items-center justify-between px-5 py-3 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors font-medium">
+                                    <span>{{ $category->name }}</span>
+                                    @if($category->activities->count() > 0)
+                                        <svg class="w-3.5 h-3.5 text-white/40 group-hover/cat:text-hel-secondary transition-transform group-hover/cat:translate-x-1 duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                    @endif
+                                </a>
+                                @if($category->activities->count() > 0)
+                                    <div x-show="catOpen"
+                                         x-transition:enter="transition ease-out duration-200"
+                                         x-transition:enter-start="opacity-0 translate-x-2"
+                                         x-transition:enter-end="opacity-100 translate-x-0"
+                                         x-transition:leave="transition ease-in duration-150"
+                                         x-transition:leave-start="opacity-100 translate-x-0"
+                                         x-transition:leave-end="opacity-0 translate-x-2"
+                                         class="absolute left-full top-0 pl-1 w-72 h-auto z-50"
+                                         style="display: none;">
+                                         <div class="glass-dark rounded-xl shadow-2xl py-3 border border-white/10">
+                                             <div class="px-5 py-1.5 border-b border-white/5 mb-1">
+                                                 <span class="text-[10px] uppercase tracking-wider text-hel-secondary font-bold font-heading">{{ $category->name }}</span>
+                                             </div>
+                                             <div class="max-h-[350px] overflow-y-auto">
+                                                 @foreach($category->activities as $activity)
+                                                     <a href="{{ route('activities.show', $activity->slug) }}" 
+                                                        class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">
+                                                         <div class="font-medium truncate">{{ $activity->title }}</div>
+                                                         @if($activity->duration || $activity->difficulty)
+                                                             <div class="text-[10px] text-white/40 mt-0.5 flex items-center gap-1.5">
+                                                                 @if($activity->duration)
+                                                                     <span><i class="far fa-clock text-hel-secondary/60"></i> {{ $activity->duration }}</span>
+                                                                 @endif
+                                                                 @if($activity->difficulty)
+                                                                     <span class="text-white/20">|</span>
+                                                                     <span><i class="fas fa-signal text-hel-secondary/60"></i> {{ $activity->difficulty }}</span>
+                                                                 @endif
+                                                             </div>
+                                                         @endif
+                                                     </a>
+                                                 @endforeach
+                                             </div>
+                                             <div class="border-t border-white/5 mt-2 pt-2 px-5">
+                                                 <a href="{{ route('activities.index', ['category' => $category->name]) }}" class="text-xs text-hel-secondary hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                                                     View All {{ $category->name }} →
+                                                 </a>
+                                             </div>
+                                         </div>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                        <div class="border-t border-white/5 mt-2 pt-2 px-5">
+                            <a href="{{ route('activities.index') }}" class="text-sm text-hel-secondary hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                                All Activities →
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -158,15 +318,91 @@
             </div>
 
             {{-- Trekking Accordion --}}
-            <div class="border-b border-white/10">
+            <div class="border-b border-white/10" x-data="{ activeMobileCat: null }">
                 <button @click="mobileTrek = !mobileTrek" class="w-full flex items-center justify-between py-4 text-white font-medium text-lg" :aria-expanded="mobileTrek">
                     <span>Trekking</span>
                     <svg class="w-4 h-4 text-hel-secondary transition-transform" :class="mobileTrek ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </button>
-                <div x-show="mobileTrek" x-collapse class="pb-4 pl-4 space-y-3">
-                    <a href="{{ route('trekking.show', 'everest-base-camp') }}" class="block text-white/70 hover:text-hel-secondary text-sm">Everest Base Camp</a>
-                    <a href="{{ route('trekking.show', 'annapurna-circuit') }}" class="block text-white/70 hover:text-hel-secondary text-sm">Annapurna Circuit</a>
-                    <a href="{{ route('trekking.index') }}" class="block text-hel-secondary font-semibold text-sm">All Treks →</a>
+                <div x-show="mobileTrek" x-collapse class="pb-4 pl-4 space-y-2" style="display: none;">
+                    @foreach($trekCategories as $category)
+                        @if($category->treks->count() > 0)
+                            <div class="border-b border-white/5 last:border-0 pb-2">
+                                <button @click="activeMobileCat = (activeMobileCat === '{{ $category->id }}' ? null : '{{ $category->id }}')" 
+                                        class="w-full flex items-center justify-between py-2 text-white/80 text-sm font-medium hover:text-hel-secondary"
+                                        :aria-expanded="activeMobileCat === '{{ $category->id }}'">
+                                    <span>{{ $category->name }}</span>
+                                    <svg class="w-3.5 h-3.5 text-white/40 transition-transform duration-200" :class="activeMobileCat === '{{ $category->id }}' ? 'rotate-90 text-hel-secondary' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+                                <div x-show="activeMobileCat === '{{ $category->id }}'" x-collapse class="pl-4 py-1 space-y-2" style="display: none;">
+                                    @foreach($category->treks as $trek)
+                                        <a href="{{ route('trekking.show', $trek->slug) }}" class="block text-white/60 hover:text-hel-secondary text-sm py-1">
+                                            {{ $trek->title }}
+                                        </a>
+                                    @endforeach
+                                    <a href="{{ route('trekking.index', ['category' => $category->name]) }}" class="block text-hel-secondary font-semibold text-xs py-1">
+                                        View All {{ $category->name }} →
+                                    </a>
+                                </div>
+                            </div>
+                        @else
+                            <a href="{{ route('trekking.index', ['category' => $category->name]) }}" class="block text-white/80 text-sm py-2">
+                                {{ $category->name }}
+                            </a>
+                        @endif
+                    @endforeach
+                    
+                    <div class="pt-2">
+                        <a href="{{ route('trekking.index') }}" class="block text-hel-secondary font-bold text-sm">
+                            All Trekking Areas →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            {{-- Activities Accordion --}}
+            <div class="border-b border-white/10" x-data="{ activeMobileActCat: null }">
+                <button @click="mobileActivity = !mobileActivity" class="w-full flex items-center justify-between py-4 text-white font-medium text-lg" :aria-expanded="mobileActivity">
+                    <span>Activities</span>
+                    <svg class="w-4 h-4 text-hel-secondary transition-transform" :class="mobileActivity ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div x-show="mobileActivity" x-collapse class="pb-4 pl-4 space-y-2" style="display: none;">
+                    @foreach($activityCategories as $category)
+                        @if($category->activities->count() > 0)
+                            <div class="border-b border-white/5 last:border-0 pb-2">
+                                <button @click="activeMobileActCat = (activeMobileActCat === '{{ $category->id }}' ? null : '{{ $category->id }}')" 
+                                        class="w-full flex items-center justify-between py-2 text-white/80 text-sm font-medium hover:text-hel-secondary"
+                                        :aria-expanded="activeMobileActCat === '{{ $category->id }}'">
+                                    <span>{{ $category->name }}</span>
+                                    <svg class="w-3.5 h-3.5 text-white/40 transition-transform duration-200" :class="activeMobileActCat === '{{ $category->id }}' ? 'rotate-90 text-hel-secondary' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+                                <div x-show="activeMobileActCat === '{{ $category->id }}'" x-collapse class="pl-4 py-1 space-y-2" style="display: none;">
+                                    @foreach($category->activities as $activity)
+                                        <a href="{{ route('activities.show', $activity->slug) }}" class="block text-white/60 hover:text-hel-secondary text-sm py-1">
+                                            {{ $activity->title }}
+                                        </a>
+                                    @endforeach
+                                    <a href="{{ route('activities.index', ['category' => $category->name]) }}" class="block text-hel-secondary font-semibold text-xs py-1">
+                                        View All {{ $category->name }} →
+                                    </a>
+                                </div>
+                            </div>
+                        @else
+                            <a href="{{ route('activities.index', ['category' => $category->name]) }}" class="block text-white/80 text-sm py-2">
+                                {{ $category->name }}
+                            </a>
+                        @endif
+                    @endforeach
+                    
+                    <div class="pt-2">
+                        <a href="{{ route('activities.index') }}" class="block text-hel-secondary font-bold text-sm">
+                            All Activities →
+                        </a>
+                    </div>
                 </div>
             </div>
 

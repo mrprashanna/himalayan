@@ -24,5 +24,16 @@ class AppServiceProvider extends ServiceProvider
         if (app()->environment('production')) {
             URL::forceScheme('https');
         }
+
+        // View composer for dynamic trekking and activities categories/sub-items in navbar
+        view()->composer('layouts.partials.navbar', function ($view) {
+            $view->with('trekCategories', \App\Models\TrekCategory::with(['treks' => function ($query) {
+                $query->active()->ordered();
+            }])->active()->ordered()->get());
+
+            $view->with('activityCategories', \App\Models\ActivityCategory::with(['activities' => function ($query) {
+                $query->active()->ordered();
+            }])->active()->ordered()->get());
+        });
     }
 }

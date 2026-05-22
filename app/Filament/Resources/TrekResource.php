@@ -24,12 +24,12 @@ class TrekResource extends Resource
                 ->schema([
                     Forms\Components\TextInput::make('title')->required()->maxLength(255),
                     Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true)->maxLength(255),
-                    Forms\Components\Select::make('category')
-                        ->options([
-                            'Classic' => 'Classic',
-                            'Off the Beaten Path' => 'Off the Beaten Path',
-                            'Remote' => 'Remote',
-                        ])->required(),
+                    Forms\Components\Select::make('trek_category_id')
+                        ->relationship('trekCategory', 'name')
+                        ->preload()
+                        ->searchable()
+                        ->required()
+                        ->label('Category'),
                     Forms\Components\TextInput::make('tagline')->maxLength(255),
                     Forms\Components\FileUpload::make('featured_image')
                         ->image()
@@ -58,6 +58,61 @@ class TrekResource extends Resource
             Forms\Components\Section::make('Content')
                 ->schema([
                     Forms\Components\RichEditor::make('overview')->columnSpanFull(),
+                ]),
+
+            Forms\Components\Section::make('Itinerary')
+                ->schema([
+                    Forms\Components\Repeater::make('itinerary')
+                        ->schema([
+                            Forms\Components\TextInput::make('day')->required()->placeholder('e.g. Day 1 or Day 1-2'),
+                            Forms\Components\TextInput::make('title')->required()->placeholder('e.g. Arrival in Kathmandu'),
+                            Forms\Components\Textarea::make('description')->required()->rows(3),
+                        ])
+                        ->default([])
+                        ->createItemButtonLabel('Add Day')
+                        ->columnSpanFull()
+                ]),
+
+            Forms\Components\Section::make("What's Included & Not Included")
+                ->schema([
+                    Forms\Components\Repeater::make('included')
+                        ->simple(Forms\Components\TextInput::make('item')->required())
+                        ->label('Included')
+                        ->createItemButtonLabel('Add Included Item')
+                        ->default([]),
+                    Forms\Components\Repeater::make('not_included')
+                        ->simple(Forms\Components\TextInput::make('item')->required())
+                        ->label('Not Included')
+                        ->createItemButtonLabel('Add Not Included Item')
+                        ->default([]),
+                ])->columns(2),
+
+            Forms\Components\Section::make('Requirements')
+                ->schema([
+                    Forms\Components\Textarea::make('requirements.fitness')
+                        ->label('Fitness')
+                        ->rows(3)
+                        ->placeholder('Fitness level required, training guidelines...'),
+                    Forms\Components\Textarea::make('requirements.experience')
+                        ->label('Experience')
+                        ->rows(3)
+                        ->placeholder('Prior high-altitude or technical climbing experience...'),
+                    Forms\Components\Textarea::make('requirements.gear')
+                        ->label('Gear')
+                        ->rows(3)
+                        ->placeholder('Personal equipment, technical gear requirements...'),
+                ])->columns(3),
+
+            Forms\Components\Section::make('Gallery')
+                ->schema([
+                    Forms\Components\FileUpload::make('gallery')
+                        ->multiple()
+                        ->image()
+                        ->directory('gallery')
+                        ->disk('public')
+                        ->reorderable()
+                        ->label('Gallery Images')
+                        ->columnSpanFull()
                 ]),
 
             Forms\Components\Section::make('Visibility')
@@ -98,7 +153,7 @@ class TrekResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('featured_image')->disk('public')->circular()->label('Image'),
                 Tables\Columns\TextColumn::make('title')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('category')->badge(),
+                Tables\Columns\TextColumn::make('trekCategory.name')->label('Category')->badge(),
                 Tables\Columns\TextColumn::make('altitude')->label('Elevation'),
                 Tables\Columns\TextColumn::make('difficulty')->badge(),
                 Tables\Columns\TextColumn::make('price_display')->label('Price'),
@@ -107,12 +162,9 @@ class TrekResource extends Resource
             ])
             ->defaultSort('sort_order')
             ->filters([
-                Tables\Filters\SelectFilter::make('category')
-                    ->options([
-                        'Classic' => 'Classic',
-                        'Off the Beaten Path' => 'Off the Beaten Path',
-                        'Remote' => 'Remote',
-                    ]),
+                Tables\Filters\SelectFilter::make('trek_category_id')
+                    ->relationship('trekCategory', 'name')
+                    ->label('Category'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

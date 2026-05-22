@@ -61,7 +61,7 @@
                             <div class="border border-gray-100 rounded-xl overflow-hidden" :class="openDay === {{ $index }} ? 'border-hel-secondary/30 shadow-sm' : ''">
                                 <button @click="openDay = openDay === {{ $index }} ? -1 : {{ $index }}" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors" :aria-expanded="openDay === {{ $index }}">
                                     <div class="flex items-center gap-4">
-                                        <span class="w-12 h-12 rounded-xl flex items-center justify-center text-sm font-mono font-bold flex-shrink-0" :class="openDay === {{ $index }} ? 'bg-hel-secondary text-hel-dark' : 'bg-hel-accent text-hel-primary'">{{ $day['day'] }}</span>
+                                        <span class="px-3 h-12 min-w-[3rem] rounded-xl flex items-center justify-center text-sm font-mono font-bold flex-shrink-0 whitespace-nowrap" :class="openDay === {{ $index }} ? 'bg-hel-secondary text-hel-dark' : 'bg-hel-accent text-hel-primary'">{{ $day['day'] }}</span>
                                         <span class="font-semibold text-hel-dark">{{ $day['title'] }}</span>
                                     </div>
                                     <svg class="w-5 h-5 text-hel-muted transition-transform flex-shrink-0" :class="openDay === {{ $index }} ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -75,75 +75,85 @@
                 </div>
 
                 {{-- Included / Not Included --}}
+                @if(!empty($expedition['included']) || !empty($expedition['not_included']))
                 <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">What's Included</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                        @if(!empty($expedition['included']))
                         <div>
                             <h3 class="font-semibold text-hel-dark mb-4 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-hel-success/10 text-hel-success flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></span> Included</h3>
                             <ul class="space-y-3">
-                                @foreach(['Airport transfers & ground transport', 'All permits and fees', 'Base camp & high camp equipment', 'Experienced Sherpa guides (1:1 ratio)', 'Supplemental oxygen (above 7,000m)', 'Meals at base camp', 'Satellite communication', 'Medical support & emergency evacuation insurance'] as $item)
+                                @foreach($expedition['included'] as $item)
                                     <li class="flex items-start gap-2 text-sm text-hel-muted"><svg class="w-4 h-4 text-hel-success flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>{{ $item }}</li>
                                 @endforeach
                             </ul>
                         </div>
+                        @endif
+                        @if(!empty($expedition['not_included']))
                         <div>
                             <h3 class="font-semibold text-hel-dark mb-4 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-hel-danger/10 text-hel-danger flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></span> Not Included</h3>
                             <ul class="space-y-3">
-                                @foreach(['International flights', 'Personal climbing gear', 'Travel & rescue insurance', 'Nepal visa fees', 'Personal expenses & tips', 'Pre-expedition training', 'Accommodation in Kathmandu (hotel)', 'Summit bonus for Sherpa team'] as $item)
+                                @foreach($expedition['not_included'] as $item)
                                     <li class="flex items-start gap-2 text-sm text-hel-muted"><svg class="w-4 h-4 text-hel-danger flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>{{ $item }}</li>
                                 @endforeach
                             </ul>
                         </div>
+                        @endif
                     </div>
                 </div>
+                @endif
 
                 {{-- Requirements --}}
+                @if(!empty($expedition['requirements']['fitness']) || !empty($expedition['requirements']['experience']) || !empty($expedition['requirements']['gear']))
                 <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">Requirements</h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                        @if(!empty($expedition['requirements']['fitness']))
                         <div class="p-5 bg-hel-accent rounded-xl">
                             <h4 class="font-semibold text-hel-dark mb-2 text-sm">Fitness</h4>
-                            <p class="text-hel-muted text-sm">Excellent cardiovascular fitness. Ability to carry 15kg at altitude for extended periods. Regular training for 6+ months prior.</p>
+                            <p class="text-hel-muted text-sm">{{ $expedition['requirements']['fitness'] }}</p>
                         </div>
+                        @endif
+                        @if(!empty($expedition['requirements']['experience']))
                         <div class="p-5 bg-hel-accent rounded-xl">
                             <h4 class="font-semibold text-hel-dark mb-2 text-sm">Experience</h4>
-                            <p class="text-hel-muted text-sm">Previous high-altitude experience above 6,000m. Technical ice and rock climbing skills. Crevasse rescue training.</p>
+                            <p class="text-hel-muted text-sm">{{ $expedition['requirements']['experience'] }}</p>
                         </div>
+                        @endif
+                        @if(!empty($expedition['requirements']['gear']))
                         <div class="p-5 bg-hel-accent rounded-xl">
                             <h4 class="font-semibold text-hel-dark mb-2 text-sm">Gear</h4>
-                            <p class="text-hel-muted text-sm">Personal climbing gear and clothing for extreme cold. Detailed gear list provided upon booking confirmation.</p>
+                            <p class="text-hel-muted text-sm">{{ $expedition['requirements']['gear'] }}</p>
                         </div>
+                        @endif
                     </div>
                 </div>
+                @endif
 
                 {{-- Gallery Grid --}}
+                @if(!empty($expedition['gallery']))
                 <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal" x-data="{ lightbox: false, lightboxImage: '' }">
                     <h2 class="text-2xl font-heading font-bold text-hel-dark mb-6 gold-underline">Gallery</h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-8">
-                        @for($i = 1; $i <= 6; $i++)
-                            @php $galleryGradients = ['from-blue-800 to-indigo-900', 'from-slate-700 to-gray-800', 'from-teal-800 to-cyan-900', 'from-amber-800 to-orange-900', 'from-violet-800 to-purple-900', 'from-emerald-800 to-green-900']; @endphp
-                            <button @click="lightbox = true; lightboxImage = '{{ $i }}'" class="relative aspect-square rounded-xl overflow-hidden bg-gradient-to-br {{ $galleryGradients[$i-1] }} group cursor-pointer">
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <svg class="w-8 h-8 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                </div>
+                        @foreach($expedition['gallery'] as $index => $img)
+                            <button @click="lightbox = true; lightboxImage = '{{ asset('storage/' . $img) }}'" class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer">
+                                <img src="{{ asset('storage/' . $img) }}" alt="Gallery Image {{ $index + 1 }}" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
                                     <svg class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
                                 </div>
                             </button>
-                        @endfor
+                        @endforeach
                     </div>
 
                     {{-- Lightbox Modal --}}
                     <div x-show="lightbox" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" @click="lightbox = false" @keydown.escape.window="lightbox = false" class="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4" style="display: none;" role="dialog" aria-modal="true">
                         <button @click="lightbox = false" class="absolute top-6 right-6 text-white hover:text-hel-secondary transition-colors"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-                        <div class="w-full max-w-3xl aspect-video rounded-2xl bg-gradient-to-br from-hel-primary to-hel-dark flex items-center justify-center" @click.stop>
-                            <div class="text-center">
-                                <svg class="w-16 h-16 text-white/20 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                <p class="text-white/40 text-sm">Gallery Image <span x-text="lightboxImage"></span></p>
-                            </div>
+                        <div class="max-w-5xl max-h-[85vh]" @click.stop>
+                            <img :src="lightboxImage" class="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl border border-white/10" alt="Gallery Lightbox">
                         </div>
                     </div>
                 </div>
+                @endif
 
                 {{-- FAQ --}}
                 <div class="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 reveal" x-data="{ openFaq: -1 }">

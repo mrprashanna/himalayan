@@ -105,6 +105,10 @@ class ExpeditionController extends Controller
             'meta_title' => $e->meta_title ?: $e->title . ' — Himalayan Explore Line',
             'meta_description' => $e->meta_description ?: strip_tags(Str::limit($e->overview, 160)),
             'meta_keywords' => $e->meta_keywords,
+            'included' => $e->included ?: [],
+            'not_included' => $e->not_included ?: [],
+            'requirements' => $e->requirements ?: ['fitness' => '', 'experience' => '', 'gear' => ''],
+            'gallery' => $e->gallery ?: [],
         ];
     }
 }

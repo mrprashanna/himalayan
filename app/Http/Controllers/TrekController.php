@@ -12,7 +12,8 @@ class TrekController extends Controller
         $treks = Trek::active()->ordered()->get()
             ->map(fn($t) => $this->toArray($t))
             ->toArray();
-        $categories = ['All', 'Classic', 'Off the Beaten Path', 'Remote'];
+        
+        $categories = array_merge(['All'], \App\Models\TrekCategory::active()->ordered()->pluck('name')->toArray());
         return view('trekking.index', compact('treks', 'categories'));
     }
 
@@ -52,6 +53,11 @@ class TrekController extends Controller
             'meta_title' => $t->meta_title ?: $t->title . ' — Himalayan Explore Line',
             'meta_description' => $t->meta_description ?: strip_tags(Str::limit($t->overview, 160)),
             'meta_keywords' => $t->meta_keywords,
+            'itinerary' => $t->itinerary ?: [],
+            'included' => $t->included ?: [],
+            'not_included' => $t->not_included ?: [],
+            'requirements' => $t->requirements ?: ['fitness' => '', 'experience' => '', 'gear' => ''],
+            'gallery' => $t->gallery ?: [],
         ];
     }
 }

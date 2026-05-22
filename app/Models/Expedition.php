@@ -12,12 +12,17 @@ class Expedition extends Model
         'price', 'currency', 'price_display', 'season', 'group_size', 'tagline',
         'overview', 'gradient', 'featured_image', 'featured', 'is_active', 'sort_order',
         'meta_title', 'meta_description', 'meta_keywords',
+        'included', 'not_included', 'requirements', 'gallery',
     ];
 
     protected $casts = [
         'price' => 'decimal:2',
         'featured' => 'boolean',
         'is_active' => 'boolean',
+        'included' => 'array',
+        'not_included' => 'array',
+        'requirements' => 'array',
+        'gallery' => 'array',
     ];
 
     /**

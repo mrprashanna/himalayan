@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ExpeditionController;
 use App\Http\Controllers\TrekController;
+use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\EnquiryController;
@@ -32,6 +33,10 @@ Route::get('/expeditions/{slug}', [ExpeditionController::class, 'show'])->name('
 // Trekking
 Route::get('/trekking', [TrekController::class, 'index'])->name('trekking.index');
 Route::get('/trekking/{slug}', [TrekController::class, 'show'])->name('trekking.show');
+
+// Activities
+Route::get('/activities', [ActivityController::class, 'index'])->name('activities.index');
+Route::get('/activities/{slug}', [ActivityController::class, 'show'])->name('activities.show');
 
 
 // Blog

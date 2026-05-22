@@ -67,6 +67,48 @@ class ExpeditionResource extends Resource
                     Forms\Components\RichEditor::make('overview')->columnSpanFull(),
                 ]),
 
+            Forms\Components\Section::make("What's Included & Not Included")
+                ->schema([
+                    Forms\Components\Repeater::make('included')
+                        ->simple(Forms\Components\TextInput::make('item')->required())
+                        ->label('Included')
+                        ->createItemButtonLabel('Add Included Item')
+                        ->default([]),
+                    Forms\Components\Repeater::make('not_included')
+                        ->simple(Forms\Components\TextInput::make('item')->required())
+                        ->label('Not Included')
+                        ->createItemButtonLabel('Add Not Included Item')
+                        ->default([]),
+                ])->columns(2),
+
+            Forms\Components\Section::make('Requirements')
+                ->schema([
+                    Forms\Components\Textarea::make('requirements.fitness')
+                        ->label('Fitness')
+                        ->rows(3)
+                        ->placeholder('Fitness level required, training guidelines...'),
+                    Forms\Components\Textarea::make('requirements.experience')
+                        ->label('Experience')
+                        ->rows(3)
+                        ->placeholder('Prior high-altitude or technical climbing experience...'),
+                    Forms\Components\Textarea::make('requirements.gear')
+                        ->label('Gear')
+                        ->rows(3)
+                        ->placeholder('Personal equipment, technical gear requirements...'),
+                ])->columns(3),
+
+            Forms\Components\Section::make('Gallery')
+                ->schema([
+                    Forms\Components\FileUpload::make('gallery')
+                        ->multiple()
+                        ->image()
+                        ->directory('gallery')
+                        ->disk('public')
+                        ->reorderable()
+                        ->label('Gallery Images')
+                        ->columnSpanFull()
+                ]),
+
             Forms\Components\Section::make('Visibility')
                 ->schema([
                     Forms\Components\Toggle::make('featured')->default(false),

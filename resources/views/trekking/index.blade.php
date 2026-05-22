@@ -23,7 +23,7 @@
 </div>
 
 {{-- Filter + Grid --}}
-<section class="py-10 sm:py-16 bg-gray-50" x-data="{ filter: 'All' }">
+<section class="py-10 sm:py-16 bg-gray-50" x-data="{ filter: '{{ e(request('category', 'All')) }}' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap justify-center gap-3 mb-12">
             @foreach($categories as $cat)
