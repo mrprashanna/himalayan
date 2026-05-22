@@ -49,20 +49,29 @@ class SiteSettings extends Page implements HasForms
             'section_why_title' => Setting::getValue('section_why_title', 'Why Choose Himalayan Explore Line'),
             'section_why_desc' => Setting::getValue('section_why_desc', 'Three decades of Himalayan expertise, a commitment to safety, and a passion for the mountains that drives every expedition we lead.'),
             // Leadership Card
+            'why_leadership_badge' => Setting::getValue('why_leadership_badge', 'Leadership'),
             'why_leadership_title' => Setting::getValue('why_leadership_title', 'Unparalleled Leadership'),
             'why_leadership_desc' => Setting::getValue('why_leadership_desc', 'Our expedition leaders are among the most experienced mountaineers in the world. With over 50 combined 8000m summits, IFMGA certifications, and former special forces backgrounds, you\'re in the safest hands on the mountain.'),
             'why_leadership_link' => Setting::getValue('why_leadership_link', 'Meet Our Team'),
+            'why_leadership_url' => Setting::getValue('why_leadership_url', '/team'),
             // Safety Card
+            'why_safety_badge' => Setting::getValue('why_safety_badge', 'Safety'),
             'why_safety_title' => Setting::getValue('why_safety_title', 'Safety Through Self-Sufficiency'),
             'why_safety_desc' => Setting::getValue('why_safety_desc', 'We don\'t cut corners. Our expeditions are fully self-sufficient with our own Sherpa teams for rope-fixing, our own high-altitude medical support, and independent weather forecasting. Your safety is non-negotiable.'),
             'why_safety_link' => Setting::getValue('why_safety_link', 'Our Safety Protocols'),
-            // Icon Features
+            'why_safety_url' => Setting::getValue('why_safety_url', '/safety'),
+            // Personal Attention Card
+            'why_feature1_badge' => Setting::getValue('why_feature1_badge', 'Personal Attention'),
             'why_feature1_title' => Setting::getValue('why_feature1_title', 'Because We Genuinely Care'),
             'why_feature1_desc' => Setting::getValue('why_feature1_desc', 'We limit group sizes to ensure personal attention. Your climb is not a production line — it\'s a once-in-a-lifetime journey, and we treat it as such.'),
-            'why_feature2_title' => Setting::getValue('why_feature2_title', 'Giving Back to Communities'),
-            'why_feature2_desc' => Setting::getValue('why_feature2_desc', 'We fund schools, medical clinics, and environmental projects in the mountain communities that make our expeditions possible, ensuring they directly benefit from mountain tourism.'),
+            'why_feature1_link' => Setting::getValue('why_feature1_link', 'Learn More'),
+            'why_feature1_url' => Setting::getValue('why_feature1_url', '/about'),
+            // Premium Experience Card
+            'why_feature3_badge' => Setting::getValue('why_feature3_badge', 'Premium Experience'),
             'why_feature3_title' => Setting::getValue('why_feature3_title', 'Exclusive & Private Expeditions'),
             'why_feature3_desc' => Setting::getValue('why_feature3_desc', 'For those who want the ultimate mountain experience, our private expeditions offer customized itineraries, dedicated teams, and complete flexibility.'),
+            'why_feature3_link' => Setting::getValue('why_feature3_link', 'Enquire Now'),
+            'why_feature3_url' => Setting::getValue('why_feature3_url', '/enquiry'),
             // Popular Adventures
             'section_adventures_title' => Setting::getValue('section_adventures_title', 'Popular Adventures'),
             'section_adventures_desc' => Setting::getValue('section_adventures_desc', 'From the highest peaks on Earth to scenic highland treks, explore our most sought-after expeditions.'),
@@ -165,30 +174,35 @@ class SiteSettings extends Page implements HasForms
                         Forms\Components\Textarea::make('section_why_desc')->label('Section Description')->rows(2)->maxLength(300),
                         Forms\Components\Fieldset::make('Leadership Card')
                             ->schema([
+                                Forms\Components\TextInput::make('why_leadership_badge')->label('Badge/Eyebrow')->maxLength(100),
                                 Forms\Components\TextInput::make('why_leadership_title')->label('Title')->maxLength(100),
                                 Forms\Components\Textarea::make('why_leadership_desc')->label('Description')->rows(3)->maxLength(500),
                                 Forms\Components\TextInput::make('why_leadership_link')->label('Link Text')->maxLength(50),
+                                Forms\Components\TextInput::make('why_leadership_url')->label('Link URL')->maxLength(255),
                             ]),
                         Forms\Components\Fieldset::make('Safety Card')
                             ->schema([
+                                Forms\Components\TextInput::make('why_safety_badge')->label('Badge/Eyebrow')->maxLength(100),
                                 Forms\Components\TextInput::make('why_safety_title')->label('Title')->maxLength(100),
                                 Forms\Components\Textarea::make('why_safety_desc')->label('Description')->rows(3)->maxLength(500),
                                 Forms\Components\TextInput::make('why_safety_link')->label('Link Text')->maxLength(50),
+                                Forms\Components\TextInput::make('why_safety_url')->label('Link URL')->maxLength(255),
                             ]),
-                        Forms\Components\Fieldset::make('Feature Card 1')
+                        Forms\Components\Fieldset::make('Personal Attention Card')
                             ->schema([
+                                Forms\Components\TextInput::make('why_feature1_badge')->label('Badge/Eyebrow')->maxLength(100),
                                 Forms\Components\TextInput::make('why_feature1_title')->label('Title')->maxLength(100),
-                                Forms\Components\Textarea::make('why_feature1_desc')->label('Description')->rows(2)->maxLength(300),
+                                Forms\Components\Textarea::make('why_feature1_desc')->label('Description')->rows(3)->maxLength(500),
+                                Forms\Components\TextInput::make('why_feature1_link')->label('Link Text')->maxLength(50),
+                                Forms\Components\TextInput::make('why_feature1_url')->label('Link URL')->maxLength(255),
                             ]),
-                        Forms\Components\Fieldset::make('Feature Card 2')
+                        Forms\Components\Fieldset::make('Premium Experience Card')
                             ->schema([
-                                Forms\Components\TextInput::make('why_feature2_title')->label('Title')->maxLength(100),
-                                Forms\Components\Textarea::make('why_feature2_desc')->label('Description')->rows(2)->maxLength(300),
-                            ]),
-                        Forms\Components\Fieldset::make('Feature Card 3')
-                            ->schema([
+                                Forms\Components\TextInput::make('why_feature3_badge')->label('Badge/Eyebrow')->maxLength(100),
                                 Forms\Components\TextInput::make('why_feature3_title')->label('Title')->maxLength(100),
-                                Forms\Components\Textarea::make('why_feature3_desc')->label('Description')->rows(2)->maxLength(300),
+                                Forms\Components\Textarea::make('why_feature3_desc')->label('Description')->rows(3)->maxLength(500),
+                                Forms\Components\TextInput::make('why_feature3_link')->label('Link Text')->maxLength(50),
+                                Forms\Components\TextInput::make('why_feature3_url')->label('Link URL')->maxLength(255),
                             ]),
                     ])->collapsible(),
 

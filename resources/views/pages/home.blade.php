@@ -85,10 +85,10 @@
                 <div class="w-12 h-12 rounded-xl bg-hel-accent flex items-center justify-center mb-4 group-hover:bg-hel-secondary/20 transition-colors">
                     <svg class="w-6 h-6 text-hel-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 </div>
-                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">Leadership</span>
+                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">{{ $allSettings['why_leadership_badge'] ?? 'Leadership' }}</span>
                 <h3 class="text-lg font-heading font-bold text-hel-dark mb-2">{{ $allSettings['why_leadership_title'] ?? 'Unparalleled Leadership' }}</h3>
                 <p class="text-hel-muted text-sm leading-relaxed mb-4">{{ $allSettings['why_leadership_desc'] ?? 'Our expedition leaders are among the most experienced mountaineers in the world. With over 50 combined 8000m summits, IFMGA certifications, and former special forces backgrounds, you\'re in the safest hands on the mountain.' }}</p>
-                <a href="{{ route('team') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
+                <a href="{{ !empty($allSettings['why_leadership_url']) ? $allSettings['why_leadership_url'] : route('team') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
                     {{ $allSettings['why_leadership_link'] ?? 'Meet Our Team' }}
                     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
@@ -100,10 +100,10 @@
                 <div class="w-12 h-12 rounded-xl bg-hel-accent flex items-center justify-center mb-4 group-hover:bg-hel-secondary/20 transition-colors">
                     <svg class="w-6 h-6 text-hel-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </div>
-                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">Safety</span>
+                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">{{ $allSettings['why_safety_badge'] ?? 'Safety' }}</span>
                 <h3 class="text-lg font-heading font-bold text-hel-dark mb-2">{{ $allSettings['why_safety_title'] ?? 'Safety Through Self-Sufficiency' }}</h3>
                 <p class="text-hel-muted text-sm leading-relaxed mb-4">{{ $allSettings['why_safety_desc'] ?? 'We don\'t cut corners. Our expeditions are fully self-sufficient with our own Sherpa teams for rope-fixing, our own high-altitude medical support, and independent weather forecasting. Your safety is non-negotiable.' }}</p>
-                <a href="{{ route('safety') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
+                <a href="{{ !empty($allSettings['why_safety_url']) ? $allSettings['why_safety_url'] : route('safety') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
                     {{ $allSettings['why_safety_link'] ?? 'Our Safety Protocols' }}
                     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
@@ -115,11 +115,11 @@
                 <div class="w-12 h-12 rounded-xl bg-hel-accent flex items-center justify-center mb-4 group-hover:bg-hel-secondary/20 transition-colors">
                     <svg class="w-6 h-6 text-hel-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                 </div>
-                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">Personal Attention</span>
+                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">{{ $allSettings['why_feature1_badge'] ?? 'Personal Attention' }}</span>
                 <h3 class="text-lg font-heading font-bold text-hel-dark mb-2">{{ $allSettings['why_feature1_title'] ?? 'Because We Genuinely Care' }}</h3>
                 <p class="text-hel-muted text-sm leading-relaxed mb-4">{{ $allSettings['why_feature1_desc'] ?? 'We limit group sizes to ensure personal attention. Your climb is not a production line — it\'s a once-in-a-lifetime journey, and we treat it as such.' }}</p>
-                <a href="{{ route('about') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
-                    Learn More
+                <a href="{{ !empty($allSettings['why_feature1_url']) ? $allSettings['why_feature1_url'] : route('about') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
+                    {{ $allSettings['why_feature1_link'] ?? 'Learn More' }}
                     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
             </div>
@@ -130,11 +130,11 @@
                 <div class="w-12 h-12 rounded-xl bg-hel-accent flex items-center justify-center mb-4 group-hover:bg-hel-secondary/20 transition-colors">
                     <svg class="w-6 h-6 text-hel-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
                 </div>
-                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">Premium Experience</span>
+                <span class="text-hel-secondary font-bold text-xs uppercase tracking-[0.15em] mb-1 block">{{ $allSettings['why_feature3_badge'] ?? 'Premium Experience' }}</span>
                 <h3 class="text-lg font-heading font-bold text-hel-dark mb-2">{{ $allSettings['why_feature3_title'] ?? 'Exclusive & Private Expeditions' }}</h3>
                 <p class="text-hel-muted text-sm leading-relaxed mb-4">{{ $allSettings['why_feature3_desc'] ?? 'For those who want the ultimate mountain experience, our private expeditions offer customized itineraries, dedicated teams, and complete flexibility.' }}</p>
-                <a href="{{ route('enquiry.general') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
-                    Enquire Now
+                <a href="{{ !empty($allSettings['why_feature3_url']) ? $allSettings['why_feature3_url'] : route('enquiry.general') }}" class="inline-flex items-center text-hel-secondary font-semibold text-sm hover:gap-3 gap-2 transition-all">
+                    {{ $allSettings['why_feature3_link'] ?? 'Enquire Now' }}
                     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
             </div>
