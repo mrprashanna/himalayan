@@ -295,22 +295,6 @@
             <h2 class="text-2xl sm:text-4xl font-heading font-bold text-white mb-4">{{ $allSettings['cta_headline'] ?? 'Ready to Achieve Your' }}<br><span class="text-hel-secondary">{{ $allSettings['cta_headline_gold'] ?? 'New Possible?' }}</span></h2>
             <p class="text-white/70 text-base mb-6 max-w-2xl mx-auto">{{ $allSettings['cta_desc'] ?? 'Book a free virtual consultation with our expedition directors. We\'ll help you choose the right adventure and create a personalised plan.' }}</p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-2xl mx-auto mb-6 text-left">
-                @php
-                    $callPoints = [
-                        'Goal-based expedition advice',
-                        'Fitness & experience assessment',
-                        'Gear, timeline & pricing guidance',
-                        'What to expect from HEL',
-                    ];
-                @endphp
-                @foreach($callPoints as $index => $point)
-                    <div class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-full bg-hel-secondary/20 text-hel-secondary font-mono font-bold text-sm flex items-center justify-center flex-shrink-0">{{ $index + 1 }}</span>
-                        <span class="text-white/80 text-sm">{{ $point }}</span>
-                    </div>
-                @endforeach
-            </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="{{ route('enquiry.general') }}" class="px-10 py-4 bg-hel-secondary text-hel-dark font-bold text-lg rounded-full hover:bg-yellow-500 hover:shadow-lg hover:shadow-hel-secondary/30 transition-all">
