@@ -25,8 +25,9 @@ class TeamMemberResource extends Resource
                     Forms\Components\TextInput::make('name')->required()->maxLength(255),
                     Forms\Components\TextInput::make('title')->required()->maxLength(255)->label('Job Title'),
                     Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true)->maxLength(255),
-                    Forms\Components\Select::make('role')
-                        ->options(['director' => 'Director', 'guide' => 'Guide'])->required(),
+                    Forms\Components\TextInput::make('role')
+                        ->required()
+                        ->maxLength(255),
                 ])->columns(2),
 
             Forms\Components\Section::make('Details')
@@ -61,7 +62,7 @@ class TeamMemberResource extends Resource
                 Tables\Columns\TextColumn::make('name')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('title')->label('Job Title')->limit(30),
                 Tables\Columns\TextColumn::make('role')->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn (string $state): string => match (strtolower($state)) {
                         'director' => 'success',
                         'guide' => 'info',
                         default => 'gray',
@@ -72,7 +73,7 @@ class TeamMemberResource extends Resource
             ->defaultSort('sort_order')
             ->filters([
                 Tables\Filters\SelectFilter::make('role')
-                    ->options(['director' => 'Director', 'guide' => 'Guide']),
+                    ->options(fn () => TeamMember::query()->pluck('role', 'role')->unique()->toArray()),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

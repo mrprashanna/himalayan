@@ -23,12 +23,12 @@ class TeamMember extends Model
 
     public function scopeDirectors($query)
     {
-        return $query->where('role', 'director');
+        return $query->whereRaw('LOWER(role) = ?', ['director']);
     }
 
     public function scopeGuides($query)
     {
-        return $query->where('role', 'guide');
+        return $query->whereRaw('LOWER(role) = ?', ['guide']);
     }
 
     public function scopeOrdered($query)
