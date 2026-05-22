@@ -30,7 +30,6 @@
                         <a href="{{ route('team') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Our Team</a>
                         <a href="{{ route('safety') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Safety</a>
                         <a href="{{ route('environmental') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Environmental Policy</a>
-                        <a href="{{ route('foundation') }}" class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">Foundation</a>
                     </div>
                 </div>
 
@@ -296,7 +295,6 @@
                     <a href="{{ route('team') }}" class="block text-white/70 hover:text-hel-secondary text-sm">Our Team</a>
                     <a href="{{ route('safety') }}" class="block text-white/70 hover:text-hel-secondary text-sm">Safety</a>
                     <a href="{{ route('environmental') }}" class="block text-white/70 hover:text-hel-secondary text-sm">Environmental Policy</a>
-                    <a href="{{ route('foundation') }}" class="block text-white/70 hover:text-hel-secondary text-sm">Foundation</a>
                 </div>
             </div>
 

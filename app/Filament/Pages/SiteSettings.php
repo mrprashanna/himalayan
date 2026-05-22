@@ -60,7 +60,7 @@ class SiteSettings extends Page implements HasForms
             'why_feature1_title' => Setting::getValue('why_feature1_title', 'Because We Genuinely Care'),
             'why_feature1_desc' => Setting::getValue('why_feature1_desc', 'We limit group sizes to ensure personal attention. Your climb is not a production line — it\'s a once-in-a-lifetime journey, and we treat it as such.'),
             'why_feature2_title' => Setting::getValue('why_feature2_title', 'Giving Back to Communities'),
-            'why_feature2_desc' => Setting::getValue('why_feature2_desc', 'Through the HEL Foundation, we fund schools, medical clinics, and environmental projects in the mountain communities that make our expeditions possible.'),
+            'why_feature2_desc' => Setting::getValue('why_feature2_desc', 'We fund schools, medical clinics, and environmental projects in the mountain communities that make our expeditions possible, ensuring they directly benefit from mountain tourism.'),
             'why_feature3_title' => Setting::getValue('why_feature3_title', 'Exclusive & Private Expeditions'),
             'why_feature3_desc' => Setting::getValue('why_feature3_desc', 'For those who want the ultimate mountain experience, our private expeditions offer customized itineraries, dedicated teams, and complete flexibility.'),
             // Popular Adventures

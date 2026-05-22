@@ -59,7 +59,6 @@
                 <nav class="space-y-2" aria-label="Company links">
                     <a href="{{ route('about') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">About Us</a>
                     <a href="{{ route('team') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Our Team</a>
-                    <a href="{{ route('foundation') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Foundation</a>
                     <a href="{{ route('safety') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Safety</a>
                     <a href="{{ route('environmental') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Environmental Policy</a>
                     <a href="{{ route('blog.index') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Blog</a>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'FAQ — Himalayan Explore Line')
-@section('meta_description', 'Frequently asked questions about our expeditions, trekking, training, bookings, and more.')
+@section('meta_description', 'Frequently asked questions about our expeditions, trekking, bookings, and more.')
 @section('content')
 
 <section class="relative h-[40vh] min-h-[300px] flex items-center bg-gradient-to-br from-hel-dark via-hel-primary to-blue-900">
@@ -25,9 +25,8 @@
                     ['How many guides per client?', 'On 8000m expeditions, we maintain a minimum 1:1 Sherpa-to-client ratio. For trekking and lower peaks, the ratio is typically 1:3 or 1:4 depending on the route difficulty.'],
                     ['What happens in a medical emergency?', 'All 8000m expeditions have an expedition physician. We carry Gamow bags, supplemental oxygen, and satellite communication at all camps. Helicopter evacuation is pre-arranged and can be deployed within hours.'],
                 ]],
-                ['title' => 'Preparation & Training', 'faqs' => [
+                ['title' => 'Preparation', 'faqs' => [
                     ['What fitness level do I need?', 'This depends on your chosen expedition. For trekking, moderate fitness is sufficient. For 8000m peaks, you need excellent cardiovascular fitness developed over 6+ months of specific training. We provide detailed fitness guidelines for every expedition.'],
-                    ['Do you provide training programmes?', 'Yes! We offer Foundation Mountaineering, Advanced Climbing Skills, Hypoxic Altitude Training, and more. We also provide personalised training plans for expedition clients.'],
                     ['What gear do I need to bring?', 'We provide a comprehensive gear list upon booking. Base camp and high camp group equipment is provided. You\'ll need personal climbing gear, clothing, and boots. We can advise on equipment purchases and rentals.'],
                 ]],
             ];

@@ -18,7 +18,6 @@ Route::get('/our-story', fn() => view('pages.about'))->name('our-story');
 Route::get('/team', [TeamController::class, 'index'])->name('team');
 Route::get('/safety', fn() => view('pages.safety'))->name('safety');
 Route::get('/environmental-policy', fn() => view('pages.environmental'))->name('environmental');
-Route::get('/foundation', fn() => view('pages.foundation'))->name('foundation');
 
 // Expeditions
 Route::get('/expeditions', [ExpeditionController::class, 'index'])->name('expeditions.index');

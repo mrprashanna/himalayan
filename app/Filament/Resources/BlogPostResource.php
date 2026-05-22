@@ -29,9 +29,7 @@ class BlogPostResource extends Resource
                             'Everest' => 'Everest',
                             'K2' => 'K2',
                             'Kilimanjaro' => 'Kilimanjaro',
-                            'Training' => 'Training',
                             'Gear' => 'Gear',
-                            'Foundation' => 'Foundation',
                         ])->required(),
                     Forms\Components\TextInput::make('author')->required()->maxLength(255),
                     Forms\Components\TextInput::make('read_time')->maxLength(50)->placeholder('6 min read'),
@@ -99,8 +97,8 @@ class BlogPostResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('category')
                     ->options([
-                        'Everest' => 'Everest', 'K2' => 'K2', 'Training' => 'Training',
-                        'Gear' => 'Gear', 'Foundation' => 'Foundation',
+                        'Everest' => 'Everest', 'K2' => 'K2',
+                        'Gear' => 'Gear',
                     ]),
                 Tables\Filters\TernaryFilter::make('is_published'),
             ])
