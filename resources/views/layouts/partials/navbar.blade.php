@@ -259,6 +259,9 @@
                 </div>
 
 
+                {{-- Gallery --}}
+                <a href="{{ route('gallery') }}" class="text-white/90 hover:text-hel-secondary px-4 py-2 text-sm font-medium tracking-wide transition-colors">Gallery</a>
+
                 {{-- Blog --}}
                 <a href="{{ route('blog.index') }}" class="text-white/90 hover:text-hel-secondary px-4 py-2 text-sm font-medium tracking-wide transition-colors">Blog</a>
 
@@ -404,6 +407,11 @@
                 </div>
             </div>
 
+
+            {{-- Gallery --}}
+            <div class="border-b border-white/10">
+                <a href="{{ route('gallery') }}" class="block py-4 text-white font-medium text-lg hover:text-hel-secondary">Gallery</a>
+            </div>
 
             {{-- Blog --}}
             <div class="border-b border-white/10">

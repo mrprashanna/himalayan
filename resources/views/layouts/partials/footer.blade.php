@@ -61,6 +61,7 @@
                     <a href="{{ route('team') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Our Team</a>
                     <a href="{{ route('safety') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Safety</a>
                     <a href="{{ route('environmental') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Environmental Policy</a>
+                    <a href="{{ route('gallery') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Gallery</a>
                     <a href="{{ route('blog.index') }}" class="block text-white/60 text-sm hover:text-hel-secondary transition-colors">Blog</a>
                 </nav>
             </div>

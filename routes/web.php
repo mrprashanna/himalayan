@@ -8,6 +8,7 @@ use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\GalleryController;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -51,6 +52,7 @@ Route::post('/enquiry/submit', [EnquiryController::class, 'submit'])->name('enqu
 Route::post('/newsletter/subscribe', [EnquiryController::class, 'subscribe'])->name('newsletter.subscribe');
 
 // Static pages
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
 Route::get('/faq', fn() => view('pages.faq'))->name('faq');
 Route::get('/privacy-policy', fn() => view('pages.privacy'))->name('privacy');
 Route::get('/terms', fn() => view('pages.terms'))->name('terms');
