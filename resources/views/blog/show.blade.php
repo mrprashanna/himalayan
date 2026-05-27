@@ -71,18 +71,21 @@
 
             {{-- Main Article --}}
             <div class="lg:col-span-3">
-                {{-- Author Card --}}
-                <div class="flex items-center gap-4 mb-10 p-6 bg-gray-50 rounded-2xl">
-                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-hel-primary to-hel-dark flex items-center justify-center text-white font-bold text-lg">{{ strtoupper(substr($post['author']['name'], 0, 1)) }}</div>
-                    <div>
-                        <h4 class="font-semibold text-hel-dark">{{ $post['author']['name'] }}</h4>
-                        <p class="text-hel-muted text-sm">{{ $post['author']['credentials'] }}</p>
-                    </div>
-                </div>
-
                 {{-- Content --}}
                 <div class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-hel-dark prose-p:text-hel-muted prose-p:leading-relaxed prose-a:text-hel-secondary prose-strong:text-hel-dark">
                     {!! $post['content'] !!}
+                </div>
+
+                {{-- Author Card (Moved to bottom) --}}
+                <div class="flex items-center gap-4 mt-12 p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-hel-primary to-hel-dark flex items-center justify-center text-white font-bold text-md">{{ strtoupper(substr($post['author']['name'], 0, 1)) }}</div>
+                    <div>
+                        <span class="text-[10px] text-hel-muted uppercase font-bold tracking-wider block mb-0.5">Written By</span>
+                        <h4 class="font-semibold text-hel-dark text-base leading-none">{{ $post['author']['name'] }}</h4>
+                        @if(!empty($post['author']['credentials']))
+                            <p class="text-hel-muted text-xs mt-1">{{ $post['author']['credentials'] }}</p>
+                        @endif
+                    </div>
                 </div>
 
                 {{-- Mobile Share --}}
@@ -117,5 +120,87 @@
         @endif
     </div>
 </article>
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const prose = document.querySelector('.prose');
+        const toc = document.getElementById('toc');
+        if (!prose || !toc) return;
+
+        const headings = prose.querySelectorAll('h2, h3');
+        if (headings.length === 0) {
+            const aside = toc.closest('aside');
+            if (aside) {
+                aside.style.display = 'none';
+                const mainContent = aside.nextElementSibling;
+                if (mainContent) {
+                    mainContent.classList.remove('lg:col-span-3');
+                    mainContent.classList.add('lg:col-span-4');
+                }
+            }
+            return;
+        }
+
+        toc.innerHTML = '';
+
+        headings.forEach(function (heading, index) {
+            if (!heading.id) {
+                heading.id = heading.textContent
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/(^-|-$)/g, '');
+                
+                if (!heading.id) {
+                    heading.id = 'heading-' + index;
+                }
+            }
+
+            const link = document.createElement('a');
+            link.href = '#' + heading.id;
+            link.textContent = heading.textContent;
+            link.className = 'block hover:text-hel-secondary transition-colors leading-snug py-1';
+
+            if (heading.tagName.toLowerCase() === 'h3') {
+                link.className += ' pl-4 text-xs text-hel-muted';
+            } else {
+                link.className += ' font-medium text-hel-dark';
+            }
+
+            toc.appendChild(link);
+        });
+
+        const tocLinks = toc.querySelectorAll('a');
+        function highlightToc() {
+            let activeId = null;
+            const scrollPos = window.scrollY + 120;
+            
+            headings.forEach(function (heading) {
+                if (heading.offsetTop <= scrollPos) {
+                    activeId = heading.id;
+                }
+            });
+            
+            tocLinks.forEach(function (link) {
+                const href = link.getAttribute('href').substring(1);
+                if (href === activeId) {
+                    link.classList.add('text-hel-secondary', 'font-bold');
+                    link.classList.remove('text-hel-muted', 'text-hel-dark');
+                } else {
+                    link.classList.remove('text-hel-secondary', 'font-bold');
+                    if (link.classList.contains('pl-4')) {
+                        link.classList.add('text-hel-muted');
+                    } else {
+                        link.classList.add('text-hel-dark');
+                    }
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', highlightToc);
+        highlightToc();
+    });
+</script>
+@endpush
 
 @endsection

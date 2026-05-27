@@ -35,8 +35,10 @@
         @if(count($categories) > 1)
         <div class="flex flex-wrap justify-center gap-3 mb-12">
             <button @click="filter = 'All'" class="px-6 py-2.5 rounded-full text-sm font-medium transition-all" :class="filter === 'All' ? 'bg-hel-dark text-hel-secondary' : 'bg-white text-hel-muted hover:bg-gray-100 border border-gray-200'">All</button>
-            @foreach(['8000m Peak', 'Seven Summits', '6000m+ Peak'] as $cat)
-                <button @click="filter = '{{ $cat }}'" class="px-6 py-2.5 rounded-full text-sm font-medium transition-all" :class="filter === '{{ $cat }}' ? 'bg-hel-dark text-hel-secondary' : 'bg-white text-hel-muted hover:bg-gray-100 border border-gray-200'">{{ $cat }}</button>
+            @foreach($categories as $cat)
+                @if($cat !== 'All')
+                    <button @click="filter = '{{ $cat }}'" class="px-6 py-2.5 rounded-full text-sm font-medium transition-all" :class="filter === '{{ $cat }}' ? 'bg-hel-dark text-hel-secondary' : 'bg-white text-hel-muted hover:bg-gray-100 border border-gray-200'">{{ $cat }}</button>
+                @endif
             @endforeach
         </div>
         @endif

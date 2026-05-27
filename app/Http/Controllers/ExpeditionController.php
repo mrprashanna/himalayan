@@ -12,7 +12,7 @@ class ExpeditionController extends Controller
         $expeditions = Expedition::active()->ordered()->get()
             ->map(fn($e) => $this->toArray($e))
             ->toArray();
-        $categories = ['All', '8000m Peak', 'Seven Summits', '6000m+ Peak'];
+        $categories = array_merge(['All'], \App\Models\ExpeditionCategory::active()->ordered()->pluck('name')->toArray());
         return view('expeditions.index', compact('expeditions', 'categories'));
     }
 

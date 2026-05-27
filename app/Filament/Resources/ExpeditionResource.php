@@ -24,12 +24,12 @@ class ExpeditionResource extends Resource
                 ->schema([
                     Forms\Components\TextInput::make('title')->required()->maxLength(255),
                     Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true)->maxLength(255),
-                    Forms\Components\Select::make('category')
-                        ->options([
-                            '8000m Peak' => '8000m Peak',
-                            'Seven Summits' => 'Seven Summits',
-                            '6000m+ Peak' => '6000m+ Peak',
-                        ])->required(),
+                    Forms\Components\Select::make('expedition_category_id')
+                        ->relationship('expeditionCategory', 'name')
+                        ->preload()
+                        ->searchable()
+                        ->required()
+                        ->label('Category'),
                     Forms\Components\TextInput::make('tagline')->maxLength(255),
                     Forms\Components\FileUpload::make('featured_image')
                         ->image()
@@ -147,13 +147,9 @@ class ExpeditionResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('featured_image')->disk('public')->circular()->label('Image'),
                 Tables\Columns\TextColumn::make('title')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('category')->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        '8000m Peak' => 'danger',
-                        'Seven Summits' => 'warning',
-                        '6000m+ Peak' => 'info',
-                        default => 'gray',
-                    }),
+                Tables\Columns\TextColumn::make('expeditionCategory.name')
+                    ->label('Category')
+                    ->badge(),
                 Tables\Columns\TextColumn::make('altitude')->sortable(),
                 Tables\Columns\TextColumn::make('difficulty')->badge(),
                 Tables\Columns\TextColumn::make('price_display')->label('Price'),
@@ -163,12 +159,9 @@ class ExpeditionResource extends Resource
             ])
             ->defaultSort('sort_order')
             ->filters([
-                Tables\Filters\SelectFilter::make('category')
-                    ->options([
-                        '8000m Peak' => '8000m Peak',
-                        'Seven Summits' => 'Seven Summits',
-                        '6000m+ Peak' => '6000m+ Peak',
-                    ]),
+                Tables\Filters\SelectFilter::make('expedition_category_id')
+                    ->relationship('expeditionCategory', 'name')
+                    ->label('Category'),
                 Tables\Filters\TernaryFilter::make('is_active'),
                 Tables\Filters\TernaryFilter::make('featured'),
             ])

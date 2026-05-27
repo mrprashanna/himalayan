@@ -4,11 +4,13 @@
     aboutOpen: false,
     trekOpen: false,
     activityOpen: false,
+    blogOpen: false,
     mobileOpen: false,
     mobileExpeditions: false,
     mobileAbout: false,
     mobileTrek: false,
-    mobileActivity: false
+    mobileActivity: false,
+    mobileBlog: false
 }">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div class="flex items-center justify-between h-20">
@@ -263,7 +265,84 @@
                 <a href="{{ route('gallery') }}" class="text-white/90 hover:text-hel-secondary px-4 py-2 text-sm font-medium tracking-wide transition-colors">Gallery</a>
 
                 {{-- Blog --}}
-                <a href="{{ route('blog.index') }}" class="text-white/90 hover:text-hel-secondary px-4 py-2 text-sm font-medium tracking-wide transition-colors">Blog</a>
+                <div class="relative" 
+                     @mouseenter="blogOpen = true" 
+                     @mouseleave="blogOpen = false"
+                     @focusin="blogOpen = true"
+                     @focusout="if (!$el.contains($event.relatedTarget)) { blogOpen = false; }">
+                    <a href="{{ route('blog.index') }}" class="text-white/90 hover:text-hel-secondary px-4 py-2 text-sm font-medium tracking-wide transition-colors flex items-center gap-1">
+                        Blog
+                        <svg class="w-3 h-3 transition-transform" :class="blogOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div x-show="blogOpen" 
+                         x-transition:enter="transition ease-out duration-200" 
+                         x-transition:enter-start="opacity-0 translate-y-2" 
+                         x-transition:enter-end="opacity-100 translate-y-0" 
+                         x-transition:leave="transition ease-in duration-150" 
+                         x-transition:leave-start="opacity-100 translate-y-0" 
+                         x-transition:leave-end="opacity-0 translate-y-2" 
+                         class="absolute left-0 mt-0 w-64 glass-dark rounded-xl shadow-2xl py-3 border border-white/10" 
+                         style="display: none;">
+                        @foreach($blogCategories as $category)
+                            <div class="relative group/cat" 
+                                 x-data="{ catOpen: false }"
+                                 @mouseenter="catOpen = true" 
+                                 @mouseleave="catOpen = false"
+                                 @focusin="catOpen = true"
+                                 @focusout="if (!$el.contains($event.relatedTarget)) { catOpen = false; }">
+                                <a href="{{ route('blog.index', ['category' => $category->name]) }}" 
+                                   class="flex items-center justify-between px-5 py-3 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors font-medium">
+                                    <span>{{ $category->name }}</span>
+                                    @if($category->blogPosts->count() > 0)
+                                        <svg class="w-3.5 h-3.5 text-white/40 group-hover/cat:text-hel-secondary transition-transform group-hover/cat:translate-x-1 duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                    @endif
+                                </a>
+                                @if($category->blogPosts->count() > 0)
+                                    <div x-show="catOpen"
+                                         x-transition:enter="transition ease-out duration-200"
+                                         x-transition:enter-start="opacity-0 translate-x-2"
+                                         x-transition:enter-end="opacity-100 translate-x-0"
+                                         x-transition:leave="transition ease-in duration-150"
+                                         x-transition:leave-start="opacity-100 translate-x-0"
+                                         x-transition:leave-end="opacity-0 translate-x-2"
+                                         class="absolute left-full top-0 pl-1 w-72 h-auto z-50"
+                                         style="display: none;">
+                                         <div class="glass-dark rounded-xl shadow-2xl py-3 border border-white/10">
+                                             <div class="px-5 py-1.5 border-b border-white/5 mb-1">
+                                                 <span class="text-[10px] uppercase tracking-wider text-hel-secondary font-bold font-heading">{{ $category->name }} Posts</span>
+                                             </div>
+                                             <div class="max-h-[350px] overflow-y-auto">
+                                                 @foreach($category->blogPosts as $post)
+                                                     <a href="{{ route('blog.show', $post->slug) }}" 
+                                                        class="block px-5 py-2.5 text-sm text-white/80 hover:text-hel-secondary hover:bg-white/5 transition-colors">
+                                                         <div class="font-medium truncate">{{ $post->title }}</div>
+                                                         @if($post->read_time)
+                                                             <div class="text-[10px] text-white/40 mt-0.5 flex items-center gap-1.5">
+                                                                 <span><i class="far fa-clock text-hel-secondary/60"></i> {{ $post->read_time }}</span>
+                                                             </div>
+                                                         @endif
+                                                     </a>
+                                                 @endforeach
+                                             </div>
+                                             <div class="border-t border-white/5 mt-2 pt-2 px-5">
+                                                 <a href="{{ route('blog.index', ['category' => $category->name]) }}" class="text-xs text-hel-secondary hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                                                     View All {{ $category->name }} →
+                                                 </a>
+                                             </div>
+                                         </div>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                        <div class="border-t border-white/5 mt-2 pt-2 px-5">
+                            <a href="{{ route('blog.index') }}" class="text-sm text-hel-secondary hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                                All Blog Categories →
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
                 {{-- Enquire Now CTA --}}
                 <a href="{{ route('enquiry.general') }}" class="ml-4 inline-flex items-center px-6 py-2.5 bg-hel-secondary text-hel-dark font-semibold text-sm rounded-full hover:bg-yellow-500 hover:shadow-lg hover:shadow-hel-secondary/20 transition-all">
@@ -414,8 +493,47 @@
             </div>
 
             {{-- Blog --}}
-            <div class="border-b border-white/10">
-                <a href="{{ route('blog.index') }}" class="block py-4 text-white font-medium text-lg hover:text-hel-secondary">Blog</a>
+            <div class="border-b border-white/10" x-data="{ activeMobileBlogCat: null }">
+                <button @click="mobileBlog = !mobileBlog" class="w-full flex items-center justify-between py-4 text-white font-medium text-lg" :aria-expanded="mobileBlog">
+                    <span>Blog</span>
+                    <svg class="w-4 h-4 text-hel-secondary transition-transform" :class="mobileBlog ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div x-show="mobileBlog" x-collapse class="pb-4 pl-4 space-y-2" style="display: none;">
+                    @foreach($blogCategories as $category)
+                        @if($category->blogPosts->count() > 0)
+                            <div class="border-b border-white/5 last:border-0 pb-2">
+                                <button @click="activeMobileBlogCat = (activeMobileBlogCat === '{{ $category->id }}' ? null : '{{ $category->id }}')" 
+                                        class="w-full flex items-center justify-between py-2 text-white/80 text-sm font-medium hover:text-hel-secondary"
+                                        :aria-expanded="activeMobileBlogCat === '{{ $category->id }}'">
+                                    <span>{{ $category->name }}</span>
+                                    <svg class="w-3.5 h-3.5 text-white/40 transition-transform duration-200" :class="activeMobileBlogCat === '{{ $category->id }}' ? 'rotate-90 text-hel-secondary' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+                                <div x-show="activeMobileBlogCat === '{{ $category->id }}'" x-collapse class="pl-4 py-1 space-y-2" style="display: none;">
+                                    @foreach($category->blogPosts as $post)
+                                        <a href="{{ route('blog.show', $post->slug) }}" class="block text-white/60 hover:text-hel-secondary text-sm py-1">
+                                            {{ $post->title }}
+                                        </a>
+                                    @endforeach
+                                    <a href="{{ route('blog.index', ['category' => $category->name]) }}" class="block text-hel-secondary font-semibold text-xs py-1">
+                                        View All {{ $category->name }} →
+                                    </a>
+                                </div>
+                            </div>
+                        @else
+                            <a href="{{ route('blog.index', ['category' => $category->name]) }}" class="block text-white/80 text-sm py-2">
+                                {{ $category->name }}
+                            </a>
+                        @endif
+                    @endforeach
+                    
+                    <div class="pt-2">
+                        <a href="{{ route('blog.index') }}" class="block text-hel-secondary font-bold text-sm">
+                            All Blog Categories →
+                        </a>
+                    </div>
+                </div>
             </div>
 
             {{-- CTAs --}}

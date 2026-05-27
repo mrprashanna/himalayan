@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Expedition extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'category', 'duration', 'altitude', 'difficulty',
+        'title', 'slug', 'category', 'expedition_category_id', 'duration', 'altitude', 'difficulty',
         'price', 'currency', 'price_display', 'season', 'group_size', 'tagline',
         'overview', 'gradient', 'featured_image', 'featured', 'is_active', 'sort_order',
         'meta_title', 'meta_description', 'meta_keywords',
@@ -33,6 +33,16 @@ class Expedition extends Model
         return $this->hasMany(ExpeditionItinerary::class)->orderBy('sort_order');
     }
 
+    public function expeditionCategory()
+    {
+        return $this->belongsTo(ExpeditionCategory::class, 'expedition_category_id');
+    }
+
+    public function getCategoryAttribute()
+    {
+        return $this->expeditionCategory ? $this->expeditionCategory->name : ($this->attributes['category'] ?? '');
+    }
+
     /**
      * Scope to only active expeditions.
      */
@@ -54,7 +64,9 @@ class Expedition extends Model
      */
     public function scopeByCategory($query, string $category)
     {
-        return $query->where('category', $category);
+        return $query->whereHas('expeditionCategory', function ($q) use ($category) {
+            $q->where('name', $category);
+        })->orWhere('category', $category);
     }
 
     /**

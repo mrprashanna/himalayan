@@ -12,7 +12,7 @@ class BlogController extends Controller
             ->map(fn($p) => $this->toArray($p))
             ->toArray();
 
-        $categories = ['All', 'Everest', 'K2', 'Kilimanjaro', 'Gear'];
+        $categories = array_merge(['All'], \App\Models\BlogCategory::active()->ordered()->pluck('name')->toArray());
         $popularPosts = array_slice($posts, 0, 3);
         return view('blog.index', compact('posts', 'categories', 'popularPosts'));
     }
